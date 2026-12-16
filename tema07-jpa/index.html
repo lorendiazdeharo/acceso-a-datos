@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2b2d30">
+<title>Unidad 7 · Mapeo Objeto-Relacional con JPA en Spring Boot</title>
+<style>
+/* ===================== TEMAS ===================== */
+:root{
+  --mono:ui-monospace,"JetBrains Mono","DejaVu Sans Mono",Menlo,Consolas,monospace;
+  --ui:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  --spring:#6db33f;
+  --radius:7px;
+}
+html[data-theme="dark"]{
+  --bg:#1e1f22; --chrome:#2b2d30; --chrome2:#26282c; --sunken:#1b1c1f;
+  --bd:#393b40; --bd2:#4e5157;
+  --tx:#bcbec4; --dim:#80848e; --bright:#dfe1e5;
+  --sel:#2e436e; --hover:#3c4147;
+  --kw:#cf8e6d; --ann:#b3ae60; --str:#6aab73; --num:#2aacb8; --cmt:#7a7e85; --ty:#c77dbb; --fn:#56a8f5; --tag:#e8bf6a;
+  --hl:rgba(109,179,63,.14); --hlbd:#6db33f;
+  --err:#ff6b68; --warnc:#e3b341; --info:#56a8f5;
+  --thead:#33363b; --row2:#232529;
+}
+html[data-theme="light"]{
+  --bg:#ffffff; --chrome:#f0f0f0; --chrome2:#e8e8e8; --sunken:#fafafa;
+  --bd:#c8c8c8; --bd2:#a9a9a9;
+  --tx:#2b2b2b; --dim:#6b6b6b; --bright:#000000;
+  --sel:#cde3f7; --hover:#e3eefa;
+  --kw:#7f0055; --ann:#646464; --str:#2a00ff; --num:#1750eb; --cmt:#3f7f5f; --ty:#2b2b2b; --fn:#0000c0; --tag:#3f7f7f;
+  --hl:rgba(109,179,63,.20); --hlbd:#3d8b21;
+  --err:#c0392b; --warnc:#a67c00; --info:#0b63c5;
+  --thead:#dfe3e8; --row2:#f5f7f9;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--ui);font-size:13px;overflow:hidden}
+button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer;font-size:inherit}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-thumb{background:var(--bd2);border-radius:6px;border:3px solid transparent;background-clip:content-box}
+::-webkit-scrollbar-track{background:transparent}
+
+.app{display:flex;flex-direction:column;height:100vh;min-height:0}
+
+/* ===================== BARRA DE MENÚS ===================== */
+.menubar{display:flex;align-items:center;gap:1px;height:26px;padding:0 6px;
+  background:var(--chrome);border-bottom:1px solid var(--bd);flex-shrink:0;font-size:12px}
+.menubar .logo{display:flex;align-items:center;gap:6px;margin-right:10px;font-weight:600;color:var(--bright)}
+.menubar .logo i{width:16px;height:16px;border-radius:4px;background:var(--spring);display:inline-grid;
+  place-items:center;font-style:normal;font-size:10px;color:#0d2305;font-weight:800}
+.menubar b{font-weight:600}
+.menubar .m{padding:3px 8px;border-radius:4px;color:var(--tx)}
+.menubar .m:hover{background:var(--hover)}
+.menubar .right{margin-left:auto;display:flex;align-items:center;gap:6px}
+
+/* ===================== TOOLBAR ===================== */
+.toolbar{display:flex;align-items:center;gap:3px;height:34px;padding:0 8px;
+  background:var(--chrome);border-bottom:1px solid var(--bd);flex-shrink:0}
+.tb{width:26px;height:24px;border-radius:4px;display:grid;place-items:center;color:var(--tx);font-size:13px}
+.tb:hover{background:var(--hover)}
+.tb.go{color:var(--spring)}
+.sepv{width:1px;height:18px;background:var(--bd);margin:0 5px}
+.toolbar .right{margin-left:auto;display:flex;align-items:center;gap:4px}
+.persp{display:flex;gap:2px;background:var(--chrome2);border:1px solid var(--bd);border-radius:5px;padding:2px}
+.persp button{padding:3px 9px;border-radius:4px;font-size:11.5px;color:var(--dim)}
+.persp button[aria-pressed="true"]{background:var(--sel);color:var(--bright)}
+.pill{display:flex;align-items:center;gap:6px;padding:4px 10px;border-radius:6px;background:var(--chrome2);
+  border:1px solid var(--bd);font-size:11.5px;color:var(--tx)}
+.pill:hover{background:var(--hover)}
+.pill.on{background:var(--sel);color:var(--bright);border-color:var(--bd2)}
+
+/* ===================== CUERPO ===================== */
+.body{flex:1;display:flex;min-height:0}
+.rail{width:30px;background:var(--chrome);border-right:1px solid var(--bd);display:flex;flex-direction:column;
+  align-items:center;padding-top:6px;gap:3px;flex-shrink:0}
+.rail button{width:22px;height:22px;border-radius:4px;display:grid;place-items:center;color:var(--dim);font-size:12px}
+.rail button:hover{background:var(--hover);color:var(--bright)}
+.rail button[aria-pressed="true"]{background:var(--sel);color:var(--bright)}
+
+/* --- Package Explorer --- */
+.pexp{width:252px;background:var(--sunken);border-right:1px solid var(--bd);display:flex;flex-direction:column;flex-shrink:0}
+.pexp.hidden{display:none}
+.viewhead{display:flex;align-items:center;gap:6px;padding:5px 8px;background:var(--chrome);
+  border-bottom:1px solid var(--bd);font-size:11.5px;flex-shrink:0}
+.viewhead .ttl{display:flex;align-items:center;gap:6px;color:var(--bright);font-weight:600}
+.viewhead .tools{margin-left:auto;display:flex;gap:2px;color:var(--dim)}
+.viewhead .tools span{padding:1px 3px;border-radius:3px;cursor:default}
+.tree{flex:1;overflow-y:auto;overflow-x:hidden;padding:4px 0 14px;font-size:12.5px;line-height:1.85;white-space:nowrap}
+.tn{overflow:hidden;text-overflow:ellipsis}
+.tn{display:flex;align-items:center;gap:5px;padding:0 8px 0 var(--ind);border-radius:0;cursor:default}
+.tn.f{cursor:pointer}
+.tn.f:hover{background:var(--hover)}
+.tn.f.on{background:var(--sel);color:var(--bright)}
+.ic{width:14px;flex-shrink:0;display:inline-grid;place-items:center;font-size:9.5px;font-weight:700;border-radius:3px;height:14px}
+.ic.prj{background:#8a6d3b;color:#fff}
+.ic.src{background:var(--spring);color:#0d2305}
+.ic.pkg{background:#7a8ea8;color:#fff;font-size:8px}
+.ic.cls{background:#3f7bbf;color:#fff}
+.ic.int{background:#5fa36b;color:#fff}
+.ic.xml{background:#b0882c;color:#fff;font-size:8px}
+.ic.cfg{background:#8d8d8d;color:#fff;font-size:8px}
+.ic.htm{background:#c06a3a;color:#fff;font-size:8px}
+.ic.lib{background:#6a5f8d;color:#fff;font-size:8px}
+.caret{width:10px;color:var(--dim);font-size:9px;flex-shrink:0}
+
+/* --- zona central --- */
+.center{flex:1;display:flex;flex-direction:column;min-width:0}
+.editorRow{flex:1;display:flex;min-height:0}
+.editorCol{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}
+.editorCol.hidden{display:none}
+
+.etabs{display:flex;background:var(--chrome);border-bottom:1px solid var(--bd);flex-shrink:0;overflow-x:auto;overflow-y:hidden}
+.etabs::-webkit-scrollbar{height:0}
+.etab{display:flex;align-items:center;gap:6px;padding:6px 10px 6px 12px;font-size:12.5px;color:var(--dim);
+  border-right:1px solid var(--bd);white-space:nowrap;position:relative}
+.etab:hover{background:var(--hover)}
+.etab[aria-selected="true"]{background:var(--bg);color:var(--bright);box-shadow:inset 0 2px 0 var(--spring)}
+.etab .x{opacity:.45;font-size:12px}
+.crumbs{display:flex;align-items:center;gap:5px;padding:3px 10px;font-size:11px;color:var(--dim);
+  background:var(--chrome2);border-bottom:1px solid var(--bd);flex-shrink:0;white-space:nowrap;overflow:hidden}
+.crumbs i{font-style:normal;opacity:.5}
+
+.code{flex:1;overflow:auto;font-family:var(--mono);font-size:12.5px;line-height:1.6;padding:6px 0 50px;min-height:0}
+.ln{display:flex;scroll-margin:140px}
+.ln .n{width:48px;text-align:right;padding-right:12px;color:var(--dim);opacity:.65;user-select:none;flex-shrink:0;
+  border-right:1px solid transparent}
+.ln .c{white-space:pre;flex:1;padding-right:24px}
+.ln.on{background:var(--hl);box-shadow:inset 3px 0 0 var(--hlbd)}
+.ln.on .n{color:var(--hlbd);opacity:1}
+.ln.map{cursor:pointer}
+.ln.map:hover{background:var(--hover)}
+.kw{color:var(--kw);font-weight:600}.an{color:var(--ann)}.st{color:var(--str)}.nu{color:var(--num)}
+.cm{color:var(--cmt);font-style:italic}.ty{color:var(--ty)}.fn{color:var(--fn)}.tg{color:var(--tag)}
+
+/* --- panel derecho --- */
+.side{width:430px;background:var(--sunken);border-left:1px solid var(--bd);display:flex;flex-direction:column;flex-shrink:0;min-height:0}
+.side.hidden{display:none}
+.side.full{width:auto;flex:1;border-left:0}
+.sbody{flex:1;overflow:auto;padding:10px 12px 20px;min-height:0}
+.stabs{display:flex;gap:2px;padding:4px 8px;background:var(--chrome2);border-bottom:1px solid var(--bd);
+  flex-shrink:0;overflow-x:auto;white-space:nowrap}
+.stabs::-webkit-scrollbar{height:0}
+.stabs button{padding:4px 10px;border-radius:5px;font-size:11.5px;color:var(--dim);flex-shrink:0;white-space:nowrap}
+.stabs button:hover{color:var(--bright)}
+.stabs button[aria-selected="true"]{background:var(--sel);color:var(--bright)}
+
+.conn{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--dim);
+  padding:5px 10px;background:var(--chrome);border-bottom:1px solid var(--bd);flex-shrink:0}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--spring);box-shadow:0 0 6px var(--spring);flex-shrink:0}
+.conn b{color:var(--bright);font-weight:600}
+.conn .sch{color:var(--warnc)}
+
+.hint{font-size:11.5px;color:var(--dim);line-height:1.6;margin:0 0 9px}
+.hint b{color:var(--spring)}
+table.grid{border-collapse:collapse;width:100%;font-family:var(--mono);font-size:11.5px}
+table.grid th{background:var(--thead);color:var(--bright);font-weight:600;text-align:left;padding:6px 8px;
+  border:1px solid var(--bd);white-space:nowrap;cursor:pointer;position:sticky;top:0}
+table.grid th:hover{background:var(--hover)}
+table.grid th.on{background:var(--hl);box-shadow:inset 0 -2px 0 var(--hlbd);color:var(--bright)}
+table.grid th .k{font-size:8.5px;margin-left:4px;padding:1px 3px;border-radius:3px;vertical-align:middle}
+table.grid th .k.pk{background:#b8860b;color:#fff}
+table.grid th .k.fk{background:#4a6fa5;color:#fff}
+table.grid td{padding:5px 8px;border:1px solid var(--bd);white-space:nowrap}
+table.grid tr:nth-child(even) td{background:var(--row2)}
+table.grid td.on{background:var(--hl)}
+.maphint{margin-top:11px;padding:9px 11px;border-left:3px solid var(--spring);background:var(--hl);
+  font-size:12px;line-height:1.6;border-radius:0 5px 5px 0}
+
+.console{font-family:var(--mono);font-size:11.5px;line-height:1.75;white-space:pre-wrap;word-break:break-word}
+.console .sql{color:var(--spring)}
+.console .err{color:var(--err)}
+.console .inf{color:var(--info)}
+.console .warn{color:var(--warnc)}
+
+/* --- capturas --- */
+.shots{display:flex;flex-direction:column;gap:14px}
+.shot{border:1px solid var(--bd);border-radius:7px;overflow:hidden;background:var(--chrome2)}
+.shot img{display:block;width:100%;height:auto;cursor:zoom-in;background:#fff}
+.shot figcaption{padding:7px 11px;font-size:11.5px;color:var(--dim);line-height:1.5;border-top:1px solid var(--bd)}
+.shot figcaption b{color:var(--spring);font-weight:600;margin-right:5px}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:60;display:none;
+  align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:28px}
+.lb.on{display:flex}
+.lb img{max-width:min(96vw,1500px);max-height:84vh;object-fit:contain;border-radius:6px;background:#fff}
+.lb .cap{color:#e8e8e8;font-size:13px;text-align:center;max-width:800px;line-height:1.5}
+.lb .cls{position:absolute;top:16px;right:20px;color:#fff;font-size:26px;line-height:1;opacity:.75}
+.lb .arw{position:absolute;top:50%;transform:translateY(-50%);color:#fff;font-size:34px;opacity:.6;padding:16px}
+.lb .arw:hover{opacity:1}
+.lb .prev{left:8px}.lb .next{right:8px}
+.lb .cnt{position:absolute;bottom:16px;color:#9aa0a6;font-family:var(--mono);font-size:11.5px}
+.shotbadge{display:inline-flex;align-items:center;gap:4px;margin-left:6px;padding:1px 6px;border-radius:999px;
+  background:var(--spring);color:#0d2305;font-size:9.5px;font-weight:700}
+
+/* --- navegador simulado --- */
+.brw{background:#fff;color:#111;border-radius:6px;overflow:hidden;border:1px solid var(--bd)}
+.brwbar{display:flex;align-items:center;gap:7px;padding:7px 10px;background:#eceff1;border-bottom:1px solid #cfd8dc}
+.brwbar .d{width:9px;height:9px;border-radius:50%}
+.brwurl{flex:1;background:#fff;border:1px solid #cfd8dc;border-radius:12px;padding:3px 10px;
+  font-family:var(--mono);font-size:11px;color:#37474f}
+.brwpage{padding:16px 18px;font-family:"Times New Roman",serif;font-size:14px;color:#000}
+.brwpage h1{font-size:20px;margin:0 0 12px}
+.brwpage table{border-collapse:collapse;font-family:var(--ui);font-size:12px;width:100%}
+.brwpage th,.brwpage td{border:1px solid #999;padding:4px 7px;text-align:left}
+.brwpage th{background:#eee}
+.brwpage a{color:#00e;text-decoration:underline}
+
+/* --- teoría --- */
+.teoria{flex:1;overflow:auto;padding:26px 0 60px;min-height:0}
+.tcard{max-width:860px;margin:0 auto;padding:0 32px;line-height:1.72;font-size:14px}
+.tcard h3{font-size:21px;color:var(--bright);margin:0 0 4px;font-weight:650;letter-spacing:-.2px}
+.tcard .kicker{font-size:11px;letter-spacing:1.3px;text-transform:uppercase;color:var(--spring);margin-bottom:18px;font-weight:600}
+.tcard h4{font-size:13px;color:var(--bright);margin:20px 0 7px;font-weight:650}
+.tcard p{margin:0 0 13px}
+.tcard ul,.tcard ol{margin:0 0 13px;padding-left:22px}
+.tcard li{margin-bottom:5px}
+.tcard dl{margin:0 0 13px}
+.tcard dt{font-family:var(--mono);color:var(--ann);font-size:12.5px;margin-top:11px;font-weight:600}
+.tcard dd{margin:3px 0 0 0;padding-left:16px;border-left:2px solid var(--bd)}
+.tcard code{font-family:var(--mono);font-size:12.5px;background:var(--chrome2);border:1px solid var(--bd);
+  padding:1px 5px;border-radius:4px;color:var(--ann)}
+.tcard pre.mini{font-family:var(--mono);font-size:12px;background:var(--chrome2);border:1px solid var(--bd);
+  border-radius:6px;padding:11px 13px;overflow-x:auto;margin:0 0 13px;line-height:1.55;color:var(--tx)}
+.tcard .warn,.tcard .note{padding:11px 14px;border-radius:0 6px 6px 0;margin:0 0 13px;font-size:13px}
+.tcard .warn{border-left:3px solid var(--warnc);background:color-mix(in srgb,var(--warnc) 11%,transparent)}
+.tcard .note{border-left:3px solid var(--info);background:color-mix(in srgb,var(--info) 10%,transparent)}
+.tcard .cols{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:0 0 13px}
+.tcard .cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin:0 0 13px}
+.tcard .box{border:1px solid var(--bd);border-radius:7px;padding:13px 15px;background:var(--chrome2)}
+.tcard .box h4{margin:0 0 6px;font-size:12.5px;color:var(--bright)}
+.tcard .box p{margin:0 0 5px;font-size:12.5px}
+.tcard .box p.s{color:var(--dim);font-size:11.5px;margin:0}
+.tcard .box.ok{border-color:var(--spring)}
+.tcard .box.bad{border-color:var(--warnc)}
+.tcard table.tbl{border-collapse:collapse;width:100%;font-size:12.5px;margin:0 0 13px}
+.tcard table.tbl th{background:var(--thead);text-align:left;padding:7px 10px;border:1px solid var(--bd);color:var(--bright)}
+.tcard table.tbl td{padding:6px 10px;border:1px solid var(--bd);vertical-align:top}
+.tcard table.tbl td:first-child{font-family:var(--mono);font-size:12px;color:var(--ann);white-space:nowrap}
+
+/* --- vista inferior (consola / boot dashboard) --- */
+.bottomv{height:168px;background:var(--sunken);border-top:1px solid var(--bd);display:flex;flex-direction:column;flex-shrink:0}
+.bottomv.hidden{display:none}
+.bvtabs{display:flex;align-items:center;gap:2px;padding:3px 8px;background:var(--chrome);border-bottom:1px solid var(--bd);flex-shrink:0}
+.bvtabs button{padding:4px 10px;border-radius:4px;font-size:11.5px;color:var(--dim);display:flex;align-items:center;gap:5px}
+.bvtabs button[aria-selected="true"]{background:var(--bg);color:var(--bright);box-shadow:inset 0 2px 0 var(--spring)}
+.bvtabs .right{margin-left:auto;display:flex;gap:3px;color:var(--dim)}
+.bvbody{flex:1;overflow:auto;padding:8px 12px;min-height:0}
+.boot{font-size:12px;line-height:2}
+.boot .b{display:flex;align-items:center;gap:8px;padding:3px 6px;border-radius:4px}
+.boot .b:hover{background:var(--hover)}
+.boot .st{width:8px;height:8px;border-radius:50%;background:var(--spring)}
+.boot .st.off{background:var(--dim)}
+.boot .p{color:var(--dim);font-family:var(--mono);font-size:11px}
+
+/* ===================== GUÍA ===================== */
+.guide{background:var(--chrome);border-top:1px solid var(--bd);flex-shrink:0}
+.gprog{height:2px;background:var(--bd);position:relative}
+.gprog i{position:absolute;inset:0 auto 0 0;background:var(--spring);transition:width .35s}
+.grow{display:flex;align-items:center;gap:13px;padding:9px 13px}
+.gav{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.gav .w{width:17px;height:17px;border-radius:50%;background:var(--spring);display:grid;place-items:center;
+  font-size:9px;color:#0d2305;font-weight:800}
+.gav .w.talk{animation:pulse 1.1s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(109,179,63,.55)}50%{box-shadow:0 0 0 6px rgba(109,179,63,0)}}
+.gav b{font-size:12px;color:var(--bright)}
+.gav span{font-size:11.5px;color:var(--dim)}
+.gtext{flex:1;min-width:0;font-size:13.5px;line-height:1.45;color:var(--bright);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gtext em{font-style:normal;color:var(--dim);font-size:12.5px}
+.gctl{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.nav{width:29px;height:29px;border-radius:6px;background:var(--chrome2);border:1px solid var(--bd);
+  display:grid;place-items:center;color:var(--tx)}
+.nav:hover{background:var(--hover)}
+.nav:disabled{opacity:.3;cursor:default}
+.gstep{font-family:var(--mono);font-size:11.5px;color:var(--dim);min-width:46px;text-align:center}
+.play{display:flex;align-items:center;gap:7px;background:var(--spring);color:#0d2305;font-weight:600;
+  font-size:12.5px;padding:7px 15px;border-radius:7px;white-space:nowrap}
+.play:hover{filter:brightness(1.08)}
+.rate{background:var(--chrome2);border:1px solid var(--bd);border-radius:6px;padding:5px 7px;font-size:11.5px;color:var(--tx)}
+
+/* ===================== STATUS ===================== */
+.status{display:flex;align-items:center;gap:9px;height:22px;padding:0 11px;background:var(--chrome);
+  border-top:1px solid var(--bd);font-size:11px;color:var(--dim);flex-shrink:0}
+.status .sep{opacity:.4}
+.status .right{margin-left:auto;display:flex;gap:11px;align-items:center}
+.status .ok{color:var(--spring)}
+
+/* ===================== TEMARIO ===================== */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .18s;z-index:40}
+.scrim.on{opacity:1;pointer-events:auto}
+.toc{position:fixed;top:0;left:0;bottom:0;width:384px;max-width:92vw;background:var(--chrome);
+  border-right:1px solid var(--bd);transform:translateX(-100%);transition:transform .22s cubic-bezier(.4,0,.2,1);
+  z-index:41;display:flex;flex-direction:column;box-shadow:4px 0 24px rgba(0,0,0,.3)}
+.toc.on{transform:none}
+.tochead{padding:15px 18px 12px;border-bottom:1px solid var(--bd);flex-shrink:0}
+.tochead h2{margin:0 0 3px;font-size:15px;color:var(--bright);font-weight:650}
+.tochead p{margin:0;font-size:11.5px;color:var(--dim)}
+.tochead .bar{height:3px;background:var(--bd);border-radius:2px;margin-top:11px;overflow:hidden}
+.tochead .bar i{display:block;height:100%;background:var(--spring);transition:width .3s}
+.toclist{flex:1;overflow:auto;padding:8px 0 22px}
+.chp{padding:12px 18px 3px;font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--spring);font-weight:700}
+.sec{padding:5px 18px 2px;font-size:12px;color:var(--dim);font-weight:600}
+.tstep{display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:6px 18px 6px 30px;
+  font-size:12.5px;color:var(--tx);line-height:1.35}
+.tstep:hover{background:var(--hover)}
+.tstep.on{background:var(--sel);color:var(--bright)}
+.tstep .mk{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--bd2);flex-shrink:0;
+  display:grid;place-items:center;font-size:8px}
+.tstep.done .mk{background:var(--spring);border-color:var(--spring);color:#0d2305}
+.tstep.on .mk{border-color:var(--spring)}
+.tocfoot{padding:11px 18px;border-top:1px solid var(--bd);font-size:11px;color:var(--dim);flex-shrink:0}
+
+@media (max-width:1100px){ .side{width:360px} .pexp{width:210px} }
+@media (max-width:860px){
+  .pexp,.rail,.menubar .m{display:none}
+  .editorRow{flex-direction:column}
+  .side{width:100%;border-left:0;border-top:1px solid var(--bd);max-height:42%}
+  .gtext{font-size:12.5px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ===== BARRA DE MENÚS ===== -->
+  <div class="menubar">
+    <span class="logo"><i>S</i>Spring Tool Suite 4</span>
+    <button class="m">File</button><button class="m">Edit</button><button class="m">Source</button>
+    <button class="m">Refactor</button><button class="m">Navigate</button><button class="m">Search</button>
+    <button class="m">Project</button><button class="m">Run</button><button class="m">Window</button>
+    <button class="m">Help</button>
+    <div class="right">
+      <button class="pill" id="btnTheme" title="Cambiar tema">◐ <span id="themeLbl">Oscuro</span></button>
+    </div>
+  </div>
+
+  <!-- ===== TOOLBAR ===== -->
+  <div class="toolbar">
+    <button class="pill on" id="btnToc">☰ Temario</button>
+    <div class="sepv"></div>
+    <button class="tb" title="New">✦</button>
+    <button class="tb" title="Save">▤</button>
+    <div class="sepv"></div>
+    <button class="tb go" title="Run">▶</button>
+    <button class="tb" title="Debug">⏿</button>
+    <button class="tb" title="Stop">■</button>
+    <div class="sepv"></div>
+    <button class="tb" id="btnBv" title="Consola">▤▾</button>
+    <button class="tb" title="Open Type">◉</button>
+    <button class="tb" title="Search">⌕</button>
+    <div class="right">
+      <nav class="persp" aria-label="Vista">
+        <button data-view="code">Código</button>
+        <button data-view="split" aria-pressed="true">Dividido</button>
+        <button data-view="db">Datos</button>
+        <button data-view="teoria">Teoría</button>
+      </nav>
+      <div class="sepv"></div>
+      <div class="persp" aria-label="Perspectiva">
+        <button aria-pressed="true">Spring</button>
+        <button>Java EE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CUERPO ===== -->
+  <div class="body">
+    <nav class="rail">
+      <button id="btnPexp" aria-pressed="true" title="Package Explorer">▤</button>
+      <button title="Outline">☰</button>
+      <button title="Search">⌕</button>
+    </nav>
+
+    <aside class="pexp" id="pexp">
+      <div class="viewhead">
+        <span class="ttl">▤ Package Explorer</span>
+        <span class="tools"><span>⊟</span><span>⇄</span><span>▽</span><span>⋮</span></span>
+      </div>
+      <div class="tree" id="tree"></div>
+    </aside>
+
+    <div class="center">
+      <div class="editorRow">
+        <!-- editor -->
+        <section class="editorCol" id="editorCol">
+          <div class="etabs" id="etabs"></div>
+          <div class="crumbs" id="crumbs"></div>
+          <div class="code" id="code"></div>
+        </section>
+
+        <!-- teoría a pantalla completa -->
+        <section class="teoria editorCol hidden" id="teoriaCol">
+          <div class="tcard" id="tcard"></div>
+        </section>
+
+        <!-- panel derecho -->
+        <aside class="side" id="side">
+          <div class="conn">
+            <span class="dot"></span><b>localhost:3306</b>
+            <span>esquema <b class="sch">demospringboot</b> · usuariodemo</span>
+          </div>
+          <div class="stabs" id="stabs"></div>
+          <div class="sbody" id="sbody"></div>
+        </aside>
+      </div>
+
+      <!-- vista inferior -->
+      <section class="bottomv hidden" id="bottomv">
+        <div class="bvtabs" id="bvtabs">
+          <button data-bv="console" aria-selected="true">▶ Console</button>
+          <button data-bv="boot">❀ Boot Dashboard</button>
+          <button data-bv="problems">⚠ Problems</button>
+          <span class="right"><button class="tb" id="bvClose" title="Cerrar" style="width:20px;height:18px">×</button></span>
+        </div>
+        <div class="bvbody" id="bvbody"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ===== GUÍA ===== -->
+  <section class="guide">
+    <div class="gprog"><i id="gbar" style="width:0%"></i></div>
+    <div class="grow">
+      <div class="gav"><span class="w" id="gwave">♪</span><b>Lorenzo</b><span id="gsec">Guía</span></div>
+      <div class="gtext" id="gtext"></div>
+      <div class="gctl">
+        <button class="nav" id="gPrev" title="Anterior (←)">‹</button>
+        <span class="gstep" id="gstep">1/1</span>
+        <button class="nav" id="gNext" title="Siguiente (→)">›</button>
+        <select class="rate" id="gRate" title="Velocidad de la voz">
+          <option value="0.8">0,8×</option>
+          <option value="0.9">0,9×</option>
+          <option value="1" selected>1×</option>
+          <option value="1.15">1,15×</option>
+          <option value="1.3">1,3×</option>
+        </select>
+        <button class="nav" id="gMute" title="Silenciar voz">🔊</button>
+        <button class="play" id="gPlay">▶ Narrar</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="status">
+    <span>⚙ demo6</span><span class="sep">›</span><span id="stPath">src/main/java</span>
+    <span class="sep">›</span><span id="stFile">Cliente.java</span>
+    <div class="right">
+      <span id="stLine">Línea 1 : 1</span><span class="sep">|</span>
+      <span>Writable</span><span class="sep">|</span>
+      <span>Smart Insert</span><span class="sep">|</span>
+      <span class="ok">● MySQL conectado</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ===== VISOR DE CAPTURAS ===== -->
+<div class="lb" id="lb">
+  <button class="cls" id="lbClose">×</button>
+  <button class="arw prev" id="lbPrev">‹</button>
+  <img id="lbImg" alt="">
+  <p class="cap" id="lbCap"></p>
+  <span class="cnt" id="lbCnt"></span>
+  <button class="arw next" id="lbNext">›</button>
+</div>
+
+<!-- ===== TEMARIO ===== -->
+<div class="scrim" id="scrim"></div>
+<aside class="toc" id="toc">
+  <div class="tochead">
+    <h2>Unidad 7 · JPA en Spring Boot</h2>
+    <p>Mapeo objeto-relacional · STS + MySQL</p>
+    <div class="bar"><i id="tocbar" style="width:0%"></i></div>
+  </div>
+  <div class="toclist" id="toclist"></div>
+  <div class="tocfoot">Usa ← y → para moverte entre pasos. Barra espaciadora: narrar.</div>
+</aside>
+
+<script src="code.js"></script>
+<script src="content.js"></script>
+<script>
+/* =================== APLANAR EL GUION =================== */
+const STEPS = [];
+UNIT.forEach((ch,ci)=> ch.sections.forEach((se,si)=> se.steps.forEach((st,ti)=>{
+  STEPS.push(Object.assign({}, st, {ch:ch.title, sec:se.title, ci, si, ti,
+    first: ti===0, firstOfCh: si===0 && ti===0}));
+})));
+
+const S = { i:0, view:"split", side:"db", bv:"console", theme:"dark", bvOpen:false,
+            col:null, muted:false, rate:1, seen:new Set([0]) };
+
+/* =================== RESALTADO =================== */
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+
+const TOK_JAVA = /(\/\/[^\n]*)|(\/\*[\s\S]*?\*\/)|("(?:[^"\\]|\\.)*")|(@[A-Za-z][\w.]*)|\b(package|import|public|private|protected|class|interface|extends|implements|return|if|else|new|this|static|final|void|boolean|int|long|float|double|true|false|null|for|while|try|catch|throws)\b|\b(String|Long|Float|Object|Objects|Optional|List|ArrayList|Set|HashSet|Date|Logger|LoggerFactory|Cliente|ClienteDTO|Recomendacion|Cuenta|CuentaDTO|Direccion|DireccionDTO|ClienteDireccion|CascadeType|FetchType|GenerationType|TemporalType|EntityManager|JpaRepository|ModelAndView|Collectors|Serializable)\b|\b(\d+\.?\d*[Lf]?)\b/g;
+const TOK_SQL = /(--[^\n]*)|('(?:[^'\\]|\\.)*')|\b(CREATE|TABLE|SCHEMA|USER|GRANT|ALTER|DROP|INSERT|UPDATE|DELETE|SELECT|FROM|WHERE|SET|ADD|COLUMN|PRIMARY|KEY|FOREIGN|REFERENCES|UNIQUE|INDEX|CONSTRAINT|NOT|NULL|DEFAULT|CHARACTER|COLLATE|AUTO_INCREMENT|IDENTIFIED|WITH|BY|TO|ON|OPTION|USE|FLUSH|PRIVILEGES|RELOAD|ASC|AFTER|now)\b|\b(BIGINT|VARCHAR|FLOAT|DATETIME|DATE|TEXT)\b|\b(\d+)\b/gi;
+const TOK_XML = /(&lt;!--[\s\S]*?--&gt;)|(&lt;\/?[\w-]+)|(&gt;)|("[^"]*")/g;
+const TOK_HTML = TOK_XML;
+
+function hl(line, lang){
+  if(lang==="props"){
+    const e = esc(line);
+    if(e.trim().startsWith("#")) return '<span class="cm">'+e+'</span>';
+    const m = e.match(/^([^=]+?)(\s*=\s*)(.*)$/);
+    return m ? '<span class="an">'+m[1]+'</span><span class="kw">'+m[2]+'</span><span class="st">'+m[3]+'</span>' : e;
+  }
+  if(lang==="xml" || lang==="html"){
+    let out="", last=0, m; const R=new RegExp(TOK_XML.source,"g"); const e=esc(line);
+    while((m=R.exec(e))!==null){
+      out += e.slice(last,m.index);
+      const cls = m[1]?"cm":m[2]?"tg":m[3]?"tg":"st";
+      out += '<span class="'+cls+'">'+m[0]+'</span>';
+      last = m.index+m[0].length;
+    }
+    return out + e.slice(last);
+  }
+  const R = lang==="sql" ? new RegExp(TOK_SQL.source,"gi") : new RegExp(TOK_JAVA.source,"g");
+  let out="", last=0, m;
+  while((m=R.exec(line))!==null){
+    out += esc(line.slice(last,m.index));
+    let cls;
+    if(lang==="sql") cls = m[1]?"cm":m[2]?"st":m[3]?"kw":m[4]?"ty":"nu";
+    else cls = (m[1]||m[2])?"cm":m[3]?"st":m[4]?"an":m[5]?"kw":m[6]?"ty":"nu";
+    out += '<span class="'+cls+'">'+esc(m[0])+'</span>';
+    last = m.index+m[0].length;
+  }
+  return out + esc(line.slice(last));
+}
+
+/* =================== ÁRBOL =================== */
+const ICONS = {J:["cls","C"], I:["int","I"]};
+function renderTree(){
+  const st = STEPS[S.i];
+  const rows = TREES[st.tree ?? 0] || TREES[0];
+  const cur = st.file ? CODE[st.file] : null;
+  let h = `<div class="tn" style="--ind:6px"><span class="caret">▾</span><span class="ic prj">P</span><b style="color:var(--bright)">demo6</b></div>`;
+  h += `<div class="tn" style="--ind:20px"><span class="caret">▾</span><span class="ic src">S</span>src/main/java</div>`;
+  rows.forEach(r=>{
+    const parts = r.split("|"), pkg = parts[0];
+    h += `<div class="tn" style="--ind:34px"><span class="caret">▾</span><span class="ic pkg">P</span>${pkg}</div>`;
+    parts.slice(1).forEach(f=>{
+      const [nm,k] = f.split(":"); const ic = ICONS[k]||ICONS.J;
+      const on = cur && cur.name===nm ? " on" : "";
+      h += `<div class="tn f${on}" style="--ind:50px" data-tfile="${nm}"><span class="caret"></span><span class="ic ${ic[0]}">${ic[1]}</span>${nm}</div>`;
+    });
+  });
+  h += `<div class="tn" style="--ind:20px"><span class="caret">▾</span><span class="ic src">S</span>src/main/resources</div>`;
+  const resOn = n => cur && cur.name===n ? " on" : "";
+  h += `<div class="tn" style="--ind:34px"><span class="caret">▾</span><span class="ic pkg">P</span>templates</div>`;
+  ["clientes.html","clienteform.html","clienteshow.html","cuentas.html"].forEach(n=>{
+    h += `<div class="tn f${resOn(n)}" style="--ind:50px" data-tfile="${n}"><span class="caret"></span><span class="ic htm">H</span>${n}</div>`;
+  });
+  h += `<div class="tn f${resOn("application.properties")}" style="--ind:34px" data-tfile="application.properties"><span class="caret"></span><span class="ic cfg">≡</span>application.properties</div>`;
+  h += `<div class="tn" style="--ind:20px"><span class="caret">▸</span><span class="ic lib">L</span>Maven Dependencies</div>`;
+  h += `<div class="tn" style="--ind:20px"><span class="caret">▸</span><span class="ic src">S</span>src/test/java</div>`;
+  h += `<div class="tn f${resOn("pom.xml")}" style="--ind:20px" data-tfile="pom.xml"><span class="caret"></span><span class="ic xml">M</span>pom.xml</div>`;
+  document.getElementById("tree").innerHTML = h;
+}
+
+/* =================== EDITOR =================== */
+function openTabs(){
+  /* pestañas abiertas: el fichero del paso + los dos anteriores distintos */
+  const names = [];
+  for(let k=S.i; k>=0 && names.length<4; k--){
+    const f = STEPS[k].file; if(!f) continue;
+    const nm = CODE[f].name;
+    if(!names.some(x=>x.name===nm)) names.unshift({name:nm, id:f});
+  }
+  return names;
+}
+function renderEditor(){
+  const st = STEPS[S.i];
+  const f = st.file ? CODE[st.file] : null;
+  const tabs = openTabs();
+  document.getElementById("etabs").innerHTML = tabs.map(t=>{
+    const isJ = t.name.endsWith(".java");
+    const ic = isJ ? (CODE[t.id].src.includes("public interface")?"int":"cls")
+             : t.name.endsWith(".xml") ? "xml" : t.name.endsWith(".html") ? "htm"
+             : t.name.endsWith(".sql") ? "cfg" : "cfg";
+    const lab = isJ ? (ic==="int"?"I":"C") : ic==="xml"?"M":ic==="htm"?"H":"≡";
+    return `<button class="etab" data-etab="${t.id}" aria-selected="${f&&t.id===st.file}">
+      <span class="ic ${ic}">${lab}</span>${t.name}<span class="x">×</span></button>`;
+  }).join("");
+
+  if(!f){ document.getElementById("code").innerHTML=""; document.getElementById("crumbs").innerHTML=""; return; }
+
+  document.getElementById("crumbs").innerHTML =
+    `<span>⚙ demo6</span><i>›</i><span>${f.path}</span><i>›</i><span style="color:var(--tx)">${f.name}</span>`;
+
+  const lines = (st.lines||[]);
+  const map = (MAPS[st.file]||{});
+  const mapped = new Set();
+  Object.values(map).forEach(o=>Object.values(o).forEach(a=>a.forEach(n=>mapped.add(n))));
+
+  document.getElementById("code").innerHTML = f.src.split("\n").map((ln,i)=>{
+    const n=i+1;
+    return `<div class="ln${lines.includes(n)?' on':''}${mapped.has(n)?' map':''}" data-l="${n}">`+
+           `<span class="n">${n}</span><span class="c">${hl(ln,f.lang)}</span></div>`;
+  }).join("");
+
+  document.getElementById("stFile").textContent = f.name;
+  document.getElementById("stPath").textContent = f.path;
+  document.getElementById("stLine").textContent = "Línea " + (lines[0]||1) + " : 1";
+
+  if(!lines.length) document.getElementById("code").scrollTop = 0;
+}
+
+/* =================== PANEL DERECHO =================== */
+function sideTabs(){
+  const st = STEPS[S.i];
+  const t = [];
+  if(st.db && st.db!=="none") t.push(["db","▦ "+(TABLES[st.db]?.label||st.db)]);
+  t.push(["schema","⌸ Esquema"]);
+  if(st.img && st.img.length) t.push(["shots","🖼 Capturas ("+st.img.length+")"]);
+  if(st.log) t.push(["console","▶ Consola"]);
+  t.push(["browser","🌐 Navegador"]);
+  t.push(["teoria","📖 Explicación"]);
+  return t;
+}
+function renderSide(){
+  const st = STEPS[S.i];
+  const tabs = sideTabs();
+  if(!tabs.some(t=>t[0]===S.side)) S.side = tabs[0][0];
+  document.getElementById("stabs").innerHTML = tabs.map(t=>
+    `<button data-stab="${t[0]}" aria-selected="${t[0]===S.side}">${t[1]}</button>`).join("");
+
+  const b = document.getElementById("sbody");
+
+  if(S.side==="shots"){ b.innerHTML = shotsHTML(st); return; }
+  if(S.side==="console"){ b.innerHTML = consoleHTML(st); return; }
+  if(S.side==="browser"){ b.innerHTML = browserHTML(st); return; }
+  if(S.side==="teoria"){ b.innerHTML = `<div class="tcard" style="padding:0;max-width:none;font-size:13px">${st.h||""}</div>`; return; }
+  if(S.side==="schema"){ b.innerHTML = schemaHTML(st); return; }
+
+  /* tabla */
+  const key = st.db, t = TABLES[key];
+  if(!t){ b.innerHTML = `<p class="hint">Todavía no hay tabla que mostrar en este paso.</p>`; return; }
+  const name = t.label||key;
+  const map = (MAPS[st.file]||{})[key] || (MAPS[st.file]||{})[name];
+  b.innerHTML = `
+    <p class="hint">Tabla <b>${name}</b> · ${t.rows.length} filas.
+      ${map?"Pulsa una <b>cabecera de columna</b> para ver con qué atributo Java está mapeada, o una línea marcada del editor para el camino inverso."
+           :"En este paso el editor no muestra la entidad que mapea esta tabla."}</p>
+    <table class="grid"><thead><tr>${t.cols.map(c=>{
+      const k = c===t.pk ? '<span class="k pk">PK</span>' : (t.fk&&t.fk[c]) ? '<span class="k fk">FK</span>' : "";
+      return `<th data-col="${c}" class="${S.col===c?'on':''}">${c}${k}</th>`;
+    }).join("")}</tr></thead>
+    <tbody>${t.rows.map(r=>`<tr>${r.map((v,i)=>
+      `<td class="${S.col===t.cols[i]?'on':''}">${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table>
+    ${S.col&&map&&map[S.col]?`<div class="maphint">↪ La columna <b>${S.col}</b> se mapea en
+       <b>${CODE[st.file].name}</b>, línea${map[S.col].length>1?"s":""} ${map[S.col].join(", ")}.</div>`:""}`;
+}
+function shotsHTML(st){
+  const list = st.img||[];
+  return `<p class="hint">${list.length} captura${list.length>1?"s":""} de los apuntes para este paso. Pulsa una para verla a tamaño completo.</p>
+    <div class="shots">${list.map((n,i)=>
+      `<figure class="shot"><img src="img/${n}.jpg" loading="lazy" alt="${esc(CAPS[n]||n)}" data-shot="${i}">
+       <figcaption><b>${i+1}</b>${esc(CAPS[n]||n)}</figcaption></figure>`).join("")}</div>`;
+}
+function consoleHTML(st){
+  const log = st.log || ["inf|Sin salida de consola en este paso."];
+  return `<div class="console">${log.map(l=>{
+    if(l==="") return "";
+    const i = l.indexOf("|");
+    const k = i<0?"":l.slice(0,i), tx = i<0?l:l.slice(i+1);
+    const cls = {sql:"sql",err:"err",inf:"inf",warn:"warn"}[k]||"";
+    const pre = {err:"ERROR ",inf:"INFO  ",warn:"WARN  "}[k]||"";
+    return `<span class="${cls}">${pre}${esc(tx)}</span>`;
+  }).join("\n")}</div>`;
+}
+function schemaHTML(){
+  const st = STEPS[S.i], tr = st.tree ?? 0;
+  const show = ["clientes","recomendaciones"]
+    .concat(tr>=2 ? ["cuentas"] : [])
+    .concat(tr>=3 ? ["direcciones","clientesdirecciones"] : []);
+  return `<p class="hint">Esquema <b>demospringboot</b> según el punto del tutorial en que estás.</p>` +
+    show.map(n=>{
+      const t = TABLES[n];
+      return `<div style="margin-bottom:12px;border:1px solid var(--bd);border-radius:6px;overflow:hidden">
+        <div style="background:var(--thead);padding:5px 9px;font-family:var(--mono);font-size:11.5px;color:var(--bright)">▦ ${n}</div>
+        <div style="padding:6px 9px;font-family:var(--mono);font-size:11px;line-height:1.75">
+          ${t.cols.map(c=>`<div>${c}${c===t.pk?' <span class="k pk" style="font-size:8.5px;padding:1px 3px;border-radius:3px;background:#b8860b;color:#fff">PK</span>':''}${t.fk&&t.fk[c]?' <span style="font-size:8.5px;padding:1px 3px;border-radius:3px;background:#4a6fa5;color:#fff">FK → '+t.fk[c]+'</span>':''}</div>`).join("")}
+        </div></div>`;
+    }).join("");
+}
+function browserHTML(st){
+  const esDeCuentas = (st.file||"").indexOf("cuenta")>-1 || (st.file||"").indexOf("Cuenta")>-1;
+  const url = esDeCuentas ? "http://localhost:8888/clientes/1/cuentas" : "http://localhost:8888/clientes";
+  let page;
+  if(esDeCuentas){
+    const t = TABLES.cuentas;
+    page = `<h1>Cuentas de Ana García López</h1>
+      <table><tr><th>Banco</th><th>Sucursal</th><th>DC</th><th>Nº cuenta</th><th>Saldo</th><th></th></tr>
+      ${t.rows.filter(r=>r[6]==="1").map(r=>`<tr><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td><td><a href="#">Borrar</a></td></tr>`).join("")}
+      </table><br><a href="#">Volver a la lista de clientes</a>`;
+  } else {
+    const t = TABLES.clientes;
+    page = `<h1>Lista de clientes</h1>
+      <table><tr><th>id</th><th>Nombre</th><th>Apellidos</th><th>NIF</th><th>Email</th><th></th></tr>
+      ${t.rows.map(r=>`<tr><td>${r[0]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[1]}</td><td>${r[5]}</td>
+        <td><a href="#">Ver</a> · <a href="#">Editar</a> · <a href="#">Borrar</a> · <a href="#">Cuentas</a></td></tr>`).join("")}
+      </table><br><a href="#">Nuevo cliente</a>`;
+  }
+  return `<p class="hint">La aplicación en <b>${url}</b> (vista Thymeleaf).</p>
+    <div class="brw"><div class="brwbar">
+      <span class="d" style="background:#ff5f57"></span><span class="d" style="background:#febc2e"></span>
+      <span class="d" style="background:#28c840"></span>
+      <span class="brwurl">${url}</span></div>
+      <div class="brwpage">${page}</div></div>`;
+}
+
+/* =================== VISTA INFERIOR =================== */
+function renderBottom(){
+  const st = STEPS[S.i];
+  const bv = document.getElementById("bottomv");
+  bv.classList.toggle("hidden", !S.bvOpen);
+  if(!S.bvOpen) return;
+  document.querySelectorAll("#bvtabs button").forEach(b=>b.setAttribute("aria-selected", b.dataset.bv===S.bv));
+  const body = document.getElementById("bvbody");
+  if(S.bv==="console"){
+    body.innerHTML = consoleHTML(st);
+  } else if(S.bv==="boot"){
+    body.innerHTML = `<div class="boot">
+      <div class="b"><span class="st"></span><b style="color:var(--bright)">demo6</b>
+        <span class="p">[ejecutando · puerto 8888]</span>
+        <span style="margin-left:auto" class="p">▶ ■ ⟳ ⏿</span></div>
+      <div class="b" style="padding-left:24px"><span class="p">http://localhost:8888/clientes</span></div>
+      <div class="b"><span class="st off"></span>local<span class="p">· Boot Dashboard</span></div>
+    </div>`;
+  } else {
+    const errs = (st.log||[]).filter(l=>l.startsWith("err|"));
+    body.innerHTML = errs.length
+      ? `<div class="console">${errs.map(l=>`<span class="err">✖ ${esc(l.slice(4))}</span>`).join("\n")}</div>`
+      : `<div class="console"><span class="inf">0 errores, 0 avisos.</span></div>`;
+  }
+}
+
+/* =================== VISTA / LAYOUT =================== */
+function renderView(){
+  const st = STEPS[S.i];
+  const v = S.view;
+  document.getElementById("editorCol").classList.toggle("hidden", v==="db"||v==="teoria"||!st.file);
+  document.getElementById("teoriaCol").classList.toggle("hidden", v!=="teoria");
+  const side = document.getElementById("side");
+  side.classList.toggle("hidden", v==="code"||v==="teoria");
+  side.classList.toggle("full", v==="db" || (!st.file && v!=="teoria"));
+  document.querySelectorAll('.persp [data-view]').forEach(b=>
+    b.setAttribute("aria-pressed", b.dataset.view===v));
+  if(v==="teoria") document.getElementById("tcard").innerHTML =
+    `<div class="kicker">${st.ch} · ${st.sec}</div><h3>${st.t}</h3>${st.h||""}`;
+}
+
+/* =================== GUÍA =================== */
+function renderGuide(){
+  const st = STEPS[S.i];
+  document.getElementById("gsec").textContent = st.sec;
+  document.getElementById("gtext").innerHTML = `<b>${st.t}.</b> <em>${st.n||""}</em>` +
+    (st.img ? `<span class="shotbadge">🖼 ${st.img.length}</span>` : "");
+  document.getElementById("gstep").textContent = (S.i+1)+"/"+STEPS.length;
+  document.getElementById("gPrev").disabled = S.i===0;
+  document.getElementById("gNext").disabled = S.i===STEPS.length-1;
+  const pct = ((S.i+1)/STEPS.length*100).toFixed(1)+"%";
+  document.getElementById("gbar").style.width = pct;
+  document.getElementById("tocbar").style.width = (S.seen.size/STEPS.length*100).toFixed(1)+"%";
+}
+
+/* =================== TEMARIO =================== */
+function renderToc(){
+  let h="", lastCh=-1, lastSec=-1;
+  STEPS.forEach((st,i)=>{
+    if(st.ci!==lastCh){ h+=`<div class="chp">${st.ch}</div>`; lastCh=st.ci; lastSec=-1; }
+    if(st.si!==lastSec){ h+=`<div class="sec">${st.sec}</div>`; lastSec=st.si; }
+    h+=`<button class="tstep ${i===S.i?'on':''} ${S.seen.has(i)?'done':''}" data-go="${i}">
+          <span class="mk">${S.seen.has(i)?'✓':''}</span>${st.t}</button>`;
+  });
+  document.getElementById("toclist").innerHTML = h;
+}
+
+/* =================== VOZ =================== */
+let voice=null, speaking=false;
+function pickVoice(){
+  const vs = speechSynthesis.getVoices();
+  voice = vs.find(v=>/es[-_]ES/i.test(v.lang)) || vs.find(v=>/^es/i.test(v.lang)) || null;
+}
+if("speechSynthesis" in window){
+  pickVoice();
+  speechSynthesis.onvoiceschanged = pickVoice;
+}
+function speak(force){
+  if(!("speechSynthesis" in window)) return;
+  stopSpeak();
+  if(S.muted && !force) return;
+  const st = STEPS[S.i];
+  const txt = (st.t + ". " + (st.n||"")).replace(/@/g," arroba ");
+  const u = new SpeechSynthesisUtterance(txt);
+  u.lang = "es-ES"; u.rate = S.rate; u.pitch = 1;
+  if(voice) u.voice = voice;
+  u.onstart = ()=>{ speaking=true; paintSpeak(); };
+  u.onend   = ()=>{ speaking=false; paintSpeak(); };
+  u.onerror = ()=>{ speaking=false; paintSpeak(); };
+  speechSynthesis.speak(u);
+}
+function stopSpeak(){
+  if(!("speechSynthesis" in window)) return;
+  speechSynthesis.cancel(); speaking=false; paintSpeak();
+}
+function paintSpeak(){
+  document.getElementById("gwave").classList.toggle("talk", speaking);
+  document.getElementById("gPlay").innerHTML = speaking ? "■ Parar" : "▶ Narrar";
+}
+
+/* =================== NAVEGACIÓN =================== */
+function go(i, speakIt){
+  S.i = Math.max(0, Math.min(STEPS.length-1, i));
+  S.seen.add(S.i);
+  const st = STEPS[S.i];
+  S.view = st.view || "split";
+  S.col  = st.col || null;
+  if(st.panel) S.side = st.panel;
+  else if(st.db === "none" && st.img) S.side = "shots";
+  else if(st.db && st.db!=="none") S.side = "db";
+  else if(st.log) S.side = "console";
+  else S.side = "teoria";
+  S.bvOpen = !!st.log;
+  if(st.log) S.bv = "console";
+  render();
+  if(speakIt!==false && !S.muted) speak();
+  else stopSpeak();
+}
+function scrollToLine(n, smooth){
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    const box = document.getElementById("code");
+    const el = document.querySelector('.ln[data-l="'+n+'"]');
+    if(!el || !box || box.offsetParent===null) return;
+    const top = el.offsetTop - box.clientHeight/2 + el.offsetHeight/2;
+    box.scrollTo({top: Math.max(0, top), behavior: smooth ? "smooth" : "auto"});
+  }));
+}
+function render(){
+  renderTree(); renderEditor(); renderSide(); renderBottom(); renderView(); renderGuide(); renderToc();
+  const l = (STEPS[S.i].lines||[])[0];
+  if(l) scrollToLine(l, false);
+}
+
+/* =================== EVENTOS =================== */
+document.addEventListener("click", e=>{
+  const t = e.target;
+
+  const v = t.closest('.persp [data-view]');
+  if(v){ S.view = v.dataset.view; renderView(); renderSide(); return; }
+
+  const stab = t.closest("[data-stab]");
+  if(stab){ S.side = stab.dataset.stab; renderSide(); return; }
+
+  const bvt = t.closest("[data-bv]");
+  if(bvt){ S.bv = bvt.dataset.bv; renderBottom(); return; }
+
+  if(t.id==="lbClose" || t.id==="lb"){ closeLb(); return; }
+  if(t.closest("#lbPrev")){ lbStep(-1); return; }
+  if(t.closest("#lbNext")){ lbStep(1); return; }
+  const shot = t.closest("[data-shot]");
+  if(shot){ openLb(+shot.dataset.shot); return; }
+
+  const th = t.closest("th[data-col]");
+  if(th){
+    S.col = S.col===th.dataset.col ? null : th.dataset.col;
+    renderSide();
+    const st = STEPS[S.i], map = (MAPS[st.file]||{})[st.db];
+    if(S.col && map && map[S.col]){
+      document.querySelectorAll(".ln.on").forEach(n=>n.classList.remove("on"));
+      map[S.col].forEach(n=>{
+        const el = document.querySelector('.ln[data-l="'+n+'"]');
+        if(el) el.classList.add("on");
+      });
+      scrollToLine(map[S.col][0], true);
+    }
+    return;
+  }
+
+  const ln = t.closest(".ln.map");
+  if(ln){
+    const n = +ln.dataset.l, st = STEPS[S.i], maps = MAPS[st.file]||{};
+    for(const [tb,cols] of Object.entries(maps)){
+      for(const [c,arr] of Object.entries(cols)){
+        if(arr.includes(n)){
+          if(TABLES[st.db] && (TABLES[st.db].label||st.db)!==tb && st.db!==tb) S.side="db";
+          S.col = c; renderSide();
+          document.querySelectorAll(".ln.on").forEach(x=>x.classList.remove("on"));
+          arr.forEach(k=>{ const el=document.querySelector('.ln[data-l="'+k+'"]'); if(el) el.classList.add("on"); });
+          return;
+        }
+      }
+    }
+    return;
+  }
+
+  const tf = t.closest("[data-tfile]");
+  if(tf){
+    const nm = tf.dataset.tfile;
+    for(let k=S.i;k>=0;k--){ if(STEPS[k].file && CODE[STEPS[k].file].name===nm){ go(k,false); return; } }
+    for(let k=0;k<STEPS.length;k++){ if(STEPS[k].file && CODE[STEPS[k].file].name===nm){ go(k,false); return; } }
+    return;
+  }
+
+  const et = t.closest("[data-etab]");
+  if(et){
+    const id = et.dataset.etab;
+    for(let k=S.i;k>=0;k--) if(STEPS[k].file===id){ go(k,false); return; }
+    return;
+  }
+
+  const gostep = t.closest("[data-go]");
+  if(gostep){ closeToc(); go(+gostep.dataset.go); return; }
+
+  if(t.closest("#gNext")){ go(S.i+1); return; }
+  if(t.closest("#gPrev")){ go(S.i-1); return; }
+  if(t.closest("#gPlay")){ speaking ? stopSpeak() : speak(true); return; }
+  if(t.closest("#gMute")){
+    S.muted = !S.muted;
+    document.getElementById("gMute").textContent = S.muted ? "🔇" : "🔊";
+    if(S.muted) stopSpeak();
+    return;
+  }
+  if(t.closest("#btnBv")){ S.bvOpen = !S.bvOpen; renderBottom(); return; }
+  if(t.closest("#bvClose")){ S.bvOpen = false; renderBottom(); return; }
+  if(t.closest("#btnToc")){ toggleToc(); return; }
+  if(t.closest("#scrim")){ closeToc(); return; }
+  if(t.closest("#btnPexp")){
+    const p = document.getElementById("pexp"); p.classList.toggle("hidden");
+    document.getElementById("btnPexp").setAttribute("aria-pressed", !p.classList.contains("hidden"));
+    return;
+  }
+  if(t.closest("#btnTheme")){
+    S.theme = S.theme==="dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = S.theme;
+    document.getElementById("themeLbl").textContent = S.theme==="dark" ? "Oscuro" : "Claro";
+    return;
+  }
+});
+
+document.getElementById("gRate").addEventListener("change", e=>{
+  S.rate = parseFloat(e.target.value);
+  if(speaking) speak(true);
+});
+
+let lbList=[], lbI=0;
+function openLb(i){
+  lbList = STEPS[S.i].img||[];
+  if(!lbList.length) return;
+  lbI = Math.max(0, Math.min(lbList.length-1, i));
+  const n = lbList[lbI];
+  document.getElementById("lbImg").src = "img/"+n+".jpg";
+  document.getElementById("lbCap").textContent = CAPS[n]||n;
+  document.getElementById("lbCnt").textContent = (lbI+1)+" / "+lbList.length;
+  document.getElementById("lbPrev").style.visibility = lbList.length>1?"visible":"hidden";
+  document.getElementById("lbNext").style.visibility = lbList.length>1?"visible":"hidden";
+  document.getElementById("lb").classList.add("on");
+}
+function closeLb(){ document.getElementById("lb").classList.remove("on"); }
+function lbStep(d){ if(lbList.length) openLb((lbI+d+lbList.length)%lbList.length); }
+
+function toggleToc(){
+  const on = document.getElementById("toc").classList.toggle("on");
+  document.getElementById("scrim").classList.toggle("on", on);
+  document.getElementById("btnToc").classList.toggle("on", on);
+  if(on) renderToc();
+}
+function closeToc(){
+  document.getElementById("toc").classList.remove("on");
+  document.getElementById("scrim").classList.remove("on");
+}
+
+document.addEventListener("keydown", e=>{
+  if(e.target.tagName==="SELECT"||e.target.tagName==="INPUT") return;
+  const lbOn = document.getElementById("lb").classList.contains("on");
+  if(e.key==="ArrowRight"){ e.preventDefault(); lbOn ? lbStep(1) : go(S.i+1); }
+  if(e.key==="ArrowLeft"){ e.preventDefault(); lbOn ? lbStep(-1) : go(S.i-1); }
+  if(e.key===" "){ e.preventDefault(); speaking ? stopSpeak() : speak(true); }
+  if(e.key==="Escape"){ if(document.getElementById("lb").classList.contains("on")){ closeLb(); return; } closeToc(); stopSpeak(); }
+  if(e.key==="t"||e.key==="T"){ toggleToc(); }
+});
+
+/* arranque: sin voz hasta que el usuario interactúe */
+go(0, false);
+</script>
+</body>
+</html>

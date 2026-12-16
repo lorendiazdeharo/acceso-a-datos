@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1e1f22">
+<meta name="description" content="Materiales de la asignatura Acceso a Datos: tutoriales interactivos de Spring Boot, JPA y MySQL.">
+<title>Acceso a Datos</title>
+<style>
+  :root{
+    --bg:#1e1f22; --card:#2b2d30; --bd:#393b40; --bd2:#4e5157;
+    --tx:#bcbec4; --dim:#80848e; --bright:#dfe1e5;
+    --spring:#6db33f;
+    --mono:ui-monospace,"JetBrains Mono","DejaVu Sans Mono",Menlo,Consolas,monospace;
+    --ui:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--ui);
+    font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:880px;margin:0 auto;padding:56px 24px 80px}
+
+  header{border-bottom:1px solid var(--bd);padding-bottom:28px;margin-bottom:36px}
+  .brand{display:flex;align-items:center;gap:11px;margin-bottom:18px}
+  .brand i{width:30px;height:30px;border-radius:8px;background:var(--spring);display:grid;place-items:center;
+    font-style:normal;font-weight:800;color:#0d2305;font-size:16px}
+  .brand span{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:var(--spring);font-weight:700}
+  h1{margin:0 0 10px;font-size:34px;letter-spacing:-.5px;color:var(--bright);font-weight:650;line-height:1.2}
+  header p{margin:0;color:var(--dim);max-width:62ch}
+
+  h2{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--dim);
+    font-weight:700;margin:0 0 16px}
+
+  .temas{display:grid;gap:14px;margin-bottom:44px}
+  a.tema{display:block;text-decoration:none;color:inherit;background:var(--card);
+    border:1px solid var(--bd);border-radius:11px;padding:20px 22px;transition:border-color .15s,transform .15s}
+  a.tema:hover{border-color:var(--spring);transform:translateY(-1px)}
+  .tema .num{font-family:var(--mono);font-size:11.5px;color:var(--spring);letter-spacing:.5px}
+  .tema h3{margin:4px 0 7px;font-size:19px;color:var(--bright);font-weight:620;letter-spacing:-.2px}
+  .tema p{margin:0 0 12px;font-size:13.5px;color:var(--dim);line-height:1.6}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tags span{font-size:11px;font-family:var(--mono);padding:2px 8px;border-radius:999px;
+    background:var(--bg);border:1px solid var(--bd2);color:var(--tx)}
+
+  .tema.todo{opacity:.5;border-style:dashed;cursor:default}
+  .tema.todo:hover{border-color:var(--bd);transform:none}
+  .tema.todo h3{color:var(--tx)}
+
+  .nota{background:var(--card);border:1px solid var(--bd);border-left:3px solid var(--spring);
+    border-radius:0 9px 9px 0;padding:16px 20px;font-size:13.5px;color:var(--dim);margin-bottom:36px}
+  .nota b{color:var(--bright);font-weight:600}
+  .nota kbd{font-family:var(--mono);font-size:11.5px;background:var(--bg);border:1px solid var(--bd2);
+    border-radius:4px;padding:1px 6px;color:var(--tx)}
+
+  footer{border-top:1px solid var(--bd);padding-top:22px;font-size:12.5px;color:var(--dim)}
+  footer a{color:var(--spring);text-decoration:none}
+  footer a:hover{text-decoration:underline}
+
+  @media (max-width:600px){ .wrap{padding:36px 18px 56px} h1{font-size:27px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand"><i>A</i><span>Ciclo DAM · DAW</span></div>
+    <h1>Acceso a Datos</h1>
+    <p>Materiales de la asignatura. Cada tema es un tutorial interactivo que se recorre paso a paso,
+       con el entorno de desarrollo y la base de datos a la vista al mismo tiempo.</p>
+  </header>
+
+  <h2>Temas</h2>
+  <div class="temas">
+
+    <a class="tema" href="tema07-jpa/">
+      <div class="num">TEMA 7</div>
+      <h3>Mapeo Objeto-Relacional con JPA en Spring Boot</h3>
+      <p>El desfase objeto-relacional, el mapeo de entidades, los tres tipos de relaciones,
+         JPQL, la extensión de repositorios y el trabajo con fechas. 64 pasos sobre STS y MySQL,
+         con narración por voz y capturas de los apuntes.</p>
+      <div class="tags">
+        <span>@Entity</span><span>@OneToOne</span><span>@OneToMany</span>
+        <span>@ManyToMany</span><span>JPQL</span><span>@Temporal</span>
+      </div>
+    </a>
+
+    <div class="tema todo">
+      <div class="num">PRÓXIMAMENTE</div>
+      <h3>Más temas en preparación</h3>
+      <p>Este índice irá creciendo con el resto de unidades de la asignatura.</p>
+    </div>
+
+  </div>
+
+  <div class="nota">
+    <b>Cómo moverse por los tutoriales.</b>
+    <kbd>←</kbd> y <kbd>→</kbd> pasan de un paso a otro ·
+    <kbd>espacio</kbd> activa la narración ·
+    <kbd>T</kbd> abre el temario ·
+    <kbd>Esc</kbd> cierra el visor de capturas.
+    La voz usa el sintetizador del navegador: funciona en Chrome, Edge y Safari.
+  </div>
+
+  <footer>
+    Publicado con GitHub Pages ·
+    <a href="https://github.com/lorendiazdeharo/acceso-a-datos">Ver el repositorio</a>
+  </footer>
+
+</div>
+</body>
+</html>
