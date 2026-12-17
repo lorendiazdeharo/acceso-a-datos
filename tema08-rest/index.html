@@ -453,16 +453,16 @@ pre.json{margin:0;padding:12px 14px 40px;font-family:var(--mono);font-size:11.5p
     <button class="tb" title="Deshacer">↩</button>
     <button class="tb" title="Rehacer">↪</button>
     <span class="dots"></span>
-    <button class="tb run" id="btnRun" title="Ejecutar la aplicación">▶</button>
+    <button class="tb run" title="Ejecutar la aplicación">▶</button>
     <button class="tb dbg" title="Depurar">⏿</button>
-    <button class="tb stop" id="btnStop" title="Parar la aplicación">■</button>
+    <button class="tb stop" title="Parar la aplicación">■</button>
     <span class="dots"></span>
     <button class="tb" title="Validar">✓</button>
     <button class="tb" title="Tareas">☑</button>
     <span class="dots"></span>
     <button class="tb" title="Abrir tipo">◉</button>
     <button class="tb" id="btnBv" title="Mostrar la consola">▤</button>
-    <span class="runpill" id="runpill"><i></i><span id="runlbl">detenida</span></span>
+    <span class="runpill up"><i></i><span>demo7 en marcha · :8888</span></span>
     <div class="right"><button class="tb" title="Buscar en el proyecto">⌕</button></div>
   </div>
 
@@ -515,10 +515,6 @@ pre.json{margin:0;padding:12px 14px 40px;font-family:var(--mono);font-size:11.5p
         <div class="split" id="splitR"></div>
 
         <aside class="side" id="side">
-          <div class="conn" id="conn">
-            <span class="dot"></span><b>localhost:3306</b>
-            <span>esquema <b class="sch">demospringboot</b> · usuariodemo</span>
-          </div>
           <div class="stabs" id="stabs"></div>
           <div class="sbody" id="sbody"></div>
         </aside>
@@ -602,9 +598,10 @@ pre.json{margin:0;padding:12px 14px 40px;font-family:var(--mono);font-size:11.5p
   <div class="tocfoot">← → entre pasos · espacio narra · T temario · Esc cierra</div>
 </aside>
 
-<script src="code.js?v=1"></script>
-<script src="api.js?v=1"></script>
-<script src="content.js?v=1"></script>
+<script src="code.js?v=2"></script>
+<script src="api.js?v=2"></script>
+<script src="base.js?v=1"></script>
+  <script src="content.js?v=2"></script>
 <script>
 /* =================== GUION =================== */
 const STEPS = [];
@@ -751,9 +748,9 @@ function sideTabs(){
 }
 function askHTML(st){
   if(!st.q) return "";
-  return `<div class="ask" id="askbox"><div class="lbl">Párate a pensar</div>
+  return `<div class="ask"><div class="lbl">Párate a pensar</div>
     <p class="qq">${esc(st.q.q)}</p>
-    <button id="askBtn">Ver la respuesta</button>
+    <button class="askBtn">Ver la respuesta</button>
     <p class="aa">${esc(st.q.a)}</p></div>`;
 }
 function renderSide(){
@@ -762,7 +759,6 @@ function renderSide(){
   if(!tabs.some(t=>t[0]===S.side)) S.side = tabs[0][0];
   document.getElementById("stabs").innerHTML = tabs.map(t=>
     `<button data-stab="${t[0]}" aria-selected="${t[0]===S.side}">${t[1]}</button>`).join("");
-  document.getElementById("conn").style.display = (S.side==="api") ? "none" : "";
   const b = document.getElementById("sbody");
   b.style.padding = (S.side==="api") ? "0" : "";
   if(S.side==="api"){ b.innerHTML = apiHTML(); return; }
@@ -865,7 +861,9 @@ function renderView(){
   if(showSide && showEditor) side.style.width = S.wSide+"px";
   document.querySelectorAll('.views [data-view]').forEach(b=>
     b.setAttribute("aria-pressed", b.dataset.view===v));
-  if(v==="teoria") document.getElementById("tcard").innerHTML =
+  const tc = document.getElementById("tcard");
+  if(v!=="teoria") tc.innerHTML = "";   // si no se ve, que no deje botones sueltos en el DOM
+  if(v==="teoria") tc.innerHTML =
     `<div class="kicker">${esc(st.ch)} · ${esc(st.sec)}</div><h3>${esc(st.t)}</h3>${askHTML(st)}${st.h||""}`;
 }
 
@@ -1128,7 +1126,8 @@ document.addEventListener("click", e=>{
   if(t.closest("#lbNext")){ lbStep(1); return; }
   const shot = t.closest("[data-shot]");
   if(shot){ openLb(+shot.dataset.shot); return; }
-  if(t.closest("#askBtn")){ document.getElementById("askbox").classList.add("open"); return; }
+  const askb = t.closest(".askBtn");
+  if(askb){ askb.closest(".ask").classList.add("open"); return; }
   if(t.closest("#apiSend")){ apiSend(); return; }
   if(t.closest("#apiRst")){ apiReset(); S.res=null; renderSide(); return; }
 
@@ -1148,7 +1147,9 @@ document.addEventListener("click", e=>{
   if(tf){
     const nm = tf.dataset.tfile;
     for(let k=S.i;k>=0;k--) if(STEPS[k].file && CODE[STEPS[k].file].name===nm){ openFile(STEPS[k].file); return; }
-    openFile(BYNAME[nm]); return;
+    const id = (window.BYNAME||{})[nm];
+    if(id && CODE[id]) openFile(id);
+    return;
   }
   const et = t.closest("[data-etab]");
   if(et){ openFile(et.dataset.etab); return; }

@@ -859,3 +859,100 @@ window.CUENTAS = [
  {id:14, banco:"5587", sucursal:"6788", dc:"34", numeroCuenta:"7706192777", saldoActual:4673.03,  idCliente:5},
  {id:20, banco:"3018", sucursal:"4318", dc:"35", numeroCuenta:"5284872370", saldoActual:277.81,   idCliente:1}
 ];
+
+/* Los dos controladores hermanos del de clientes: mismo patrón, sobre las
+   relaciones. Están en el árbol para poder consultarlos. */
+Object.assign(window.CODE, {
+
+"CuentaRest": { name:"CuentaRestController.java", path:"com.example.demo.web.webservice", lang:"java", src:
+`package com.example.demo.web.webservice;
+
+import java.util.List;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.example.demo.model.dto.CuentaDTO;
+import com.example.demo.service.CuentaService;
+
+@RestController
+@RequestMapping("/ws")
+public class CuentaRestController {
+
+    private static final Logger log =
+            LoggerFactory.getLogger(CuentaRestController.class);
+
+    @Autowired
+    private CuentaService cuentaService;
+
+    // Todas las cuentas de un cliente: /ws/clientes/{id}/cuentas
+    @GetMapping("/clientes/{id}/cuentas")
+    public ResponseEntity<List<CuentaDTO>> findAllByCliente(@PathVariable Integer id) {
+
+        log.info("CuentaRestController - findAllByCliente: cuentas del cliente " + id);
+
+        List<CuentaDTO> listaCuentasDTO = cuentaService.findAllByClienteId(id);
+
+        return new ResponseEntity<>(listaCuentasDTO, HttpStatus.OK);
+    }
+
+    // Una cuenta concreta: /ws/cuentas/{id}
+    @GetMapping("/cuentas/{id}")
+    public ResponseEntity<CuentaDTO> findById(@PathVariable Integer id) {
+
+        log.info("CuentaRestController - findById: busca la cuenta " + id);
+
+        CuentaDTO cuentaDTO = cuentaService.findById(id);
+
+        return new ResponseEntity<>(cuentaDTO, HttpStatus.OK);
+    }
+}` },
+
+"DireccionRest": { name:"DireccionRestController.java", path:"com.example.demo.web.webservice", lang:"java", src:
+`package com.example.demo.web.webservice;
+
+import java.util.List;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.example.demo.model.dto.DireccionDTO;
+import com.example.demo.service.DireccionService;
+
+@RestController
+@RequestMapping("/ws")
+public class DireccionRestController {
+
+    private static final Logger log =
+            LoggerFactory.getLogger(DireccionRestController.class);
+
+    @Autowired
+    private DireccionService direccionService;
+
+    // Las direcciones de un cliente: /ws/clientes/{id}/direcciones
+    @GetMapping("/clientes/{id}/direcciones")
+    public ResponseEntity<List<DireccionDTO>> findAllByCliente(@PathVariable Integer id) {
+
+        log.info("DireccionRestController - findAllByCliente: direcciones del cliente " + id);
+
+        List<DireccionDTO> listaDireccionesDTO = direccionService.findAllByClienteId(id);
+
+        return new ResponseEntity<>(listaDireccionesDTO, HttpStatus.OK);
+    }
+}` }
+
+});
