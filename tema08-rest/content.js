@@ -84,6 +84,45 @@ window.UNIT = [
          </ul>
          <p class="note">Richardson describió cuatro niveles de madurez, del 0 al 3. Vamos a recorrerlos.</p>` },
 
+    { t:"Los cuatro niveles, de un vistazo", view:"teoria", tree:0, nv:-1,
+      n:"Antes de entrar en cada uno, quédate con el mapa completo. Son cuatro escalones y cada uno añade una cosa sobre el anterior. No se trata de estar bien o mal, sino de estar más arriba o más abajo. Vamos a subirlos de uno en uno, y durante el resto del tema te iré diciendo en qué escalón estamos.",
+      q:{ q:"Si tu servicio ya devuelve JSON por HTTP, ¿en qué nivel dirías que está?",
+          a:"Devolver JSON no te da ningún nivel: eso es solo el formato. Lo que te sube de escalón es cómo organizas las URL (nivel 1), qué verbo y qué código de estado usas (nivel 2) y si la respuesta lleva enlaces (nivel 3). Un servicio que mande JSON a /procesarTodo con POST sigue estando en el nivel 0." },
+      h:`<p>Leonard Richardson ordenó los servicios web en una escalera de cuatro escalones.
+         Se la conoce como el <b>modelo de madurez de Richardson</b>. Cada escalón añade
+         <b>una sola idea</b> a lo que ya tenías:</p>
+         <div class="escalera">
+           <div class="esc n0"><span class="num">0</span>
+             <div><b>El pantano del POX</b>
+               <em>Un único punto de acceso y un verbo para todo. Las operaciones son nombres inventados.</em>
+               <code>POST /servicio → { "op": "dameCliente", "id": 3 }</code></div></div>
+           <div class="esc n1"><span class="num">1</span>
+             <div><b>Recursos</b> <i>+ URL con significado</i>
+               <em>Cada cosa del dominio tiene su dirección. Ya no hay un cajón de sastre.</em>
+               <code>POST /clientes/3</code></div></div>
+           <div class="esc n2"><span class="num">2</span>
+             <div><b>Verbos HTTP</b> <i>+ códigos de estado</i>
+               <em>El verbo dice qué quieres hacer y el código de estado dice cómo ha ido.</em>
+               <code>GET /clientes/3 → 200 · DELETE /clientes/3 → 404</code></div></div>
+           <div class="esc n3"><span class="num">3</span>
+             <div><b>HATEOAS</b> <i>+ enlaces</i>
+               <em>La respuesta no trae solo datos: trae los enlaces a lo que puedes hacer después.</em>
+               <code>{ "id": 3, "_links": { "cuentas": { "href": "..." } } }</code></div></div>
+         </div>
+         <p class="note">Fíjate en que <b>el nivel 2 es donde trabaja la inmensa mayoría de los
+            servicios que vas a encontrarte</b>, y es donde vamos a pasar casi todo el tema. El nivel 3
+            es el objetivo, y lo montaremos al final.</p>
+         <p>Este es el recorrido que vamos a hacer, y en qué escalón estaremos en cada tramo:</p>
+         <table class="t">
+           <tr><th>Tramo del tema</th><th>Escalón</th></tr>
+           <tr><td>El controlador, el prefijo <code>/ws</code> y las URL de cada recurso</td><td><span class="nvchip n1">Nivel 1</span></td></tr>
+           <tr><td>Los cuatro verbos, los DTO con Jackson y la paginación</td><td><span class="nvchip n2">Nivel 2</span></td></tr>
+           <tr><td>Los códigos de estado correctos: errores y validación</td><td><span class="nvchip n2">Nivel 2</span></td></tr>
+           <tr><td><code>EntityModel</code>, <code>CollectionModel</code> y los enlaces</td><td><span class="nvchip n3">Nivel 3</span></td></tr>
+         </table>
+         <p class="note">Arriba a la derecha, al lado del nombre de la unidad, verás en todo momento
+            el escalón en el que estamos.</p>` },
+
     { t:"Nivel 0: el caos", view:"teoria", tree:0, img:["nivel0-a","nivel0-b","nivel0-c","nivel0-d"],
       n:"En el nivel cero mandamos a un servicio un mensaje en X M L o en JSON, el servicio lo recibe y nos devuelve una respuesta. Y ya está. No hay ningún tipo de organización: es el caos.",
       h:`<p>Mandamos un mensaje a un punto de acceso, el servicio lo recibe y responde. Funciona, pero:</p>
@@ -747,7 +786,34 @@ public ResponseEntity&lt;ApiErrorDTO&gt; handleNotFound(
 
     { t:"Fin de la unidad", view:"teoria", tree:3,
       n:"Y con esto terminamos la unidad ocho. Has visto los niveles de madurez de REST, los métodos HTTP, las anotaciones de Spring, la conversión a JSON con Jackson, las cuatro operaciones, la paginación, la gestión centralizada de errores, la validación y HATEOAS. Enhorabuena.",
-      h:`<h4>Lo que has recorrido</h4>
+      h:`<h4>La escalera, ya completa</h4>
+         <p>Empezamos con el mapa de los cuatro niveles de Richardson y hemos ido subiéndolos
+            uno a uno. Esto es lo que te llevas de cada escalón:</p>
+         <div class="escalera">
+           <div class="esc n0"><span class="num">0</span>
+             <div><b>El pantano del POX</b>
+               <em>De dónde veníamos. Un punto de acceso para todo y operaciones con nombre inventado.</em>
+               <code>el punto de partida, no el destino</code></div></div>
+           <div class="esc n1"><span class="num">1</span>
+             <div><b>Recursos</b>
+               <em>Cada cosa del dominio tiene su URL. Lo conseguimos con el controlador,
+                   el prefijo <code>/ws</code> y rutas como <code>/clientes/{id}/cuentas</code>.</em>
+               <code>@RestController · @RequestMapping("/ws")</code></div></div>
+           <div class="esc n2"><span class="num">2</span>
+             <div><b>Verbos y códigos de estado</b>
+               <em>Donde hemos pasado casi todo el tema: los cuatro verbos, la paginación,
+                   los errores centralizados y la validación, cada uno con su código.</em>
+               <code>@GetMapping · ResponseEntity · 200 · 201 · 400 · 404 · 409</code></div></div>
+           <div class="esc n3"><span class="num">3</span>
+             <div><b>HATEOAS</b>
+               <em>La respuesta trae los enlaces a lo que el cliente puede hacer después,
+                   así que deja de construir URL a mano.</em>
+               <code>EntityModel · CollectionModel · linkTo(methodOn(...))</code></div></div>
+         </div>
+         <p class="note">Si te quedas en el <b>nivel 2</b> habrás hecho lo que hace la mayoría del
+            software profesional, y estará bien hecho. El nivel 3 es el que te permite cambiar las
+            rutas del servidor sin romper a nadie.</p>
+         <h4>Lo que has recorrido</h4>
          <ul>
            <li>Los <b>niveles 0 a 3</b> de madurez de REST.</li>
            <li>Los <b>métodos HTTP</b>, los códigos de estado y los tipos MIME.</li>
@@ -766,3 +832,60 @@ public ResponseEntity&lt;ApiErrorDTO&gt; handleNotFound(
 ]}
 
 ];
+
+/* ====================================================================
+   EL HILO DE LOS NIVELES
+   Cada paso sabe en qué escalón de la escalera de Richardson estamos.
+   -1 = todavía no aplica (la introducción y el mapa).
+   nvEntra: el paso en el que subimos de escalón; lleva una nota que
+   recuerda qué acabamos de ganar.
+   ==================================================================== */
+(function(){
+  const POR_TITULO = {
+    "Una pregunta con muchas respuestas": -1,
+    "Los cuatro niveles, de un vistazo":  -1,
+    "Nivel 0: el caos":                    0,
+    "Nivel 1: recursos":                   1,
+    "Nivel 2: los verbos de HTTP":         2,
+    "Seguros e idempotentes":              2,
+    "Nivel 3: HATEOAS":                    3,
+    "El JSON del nivel 3":                 3,
+    "Códigos de estado":                   2,
+    "Tipos MIME":                          2,
+    "La misma información en XML":         2,
+    "Creamos demo7":                       1,
+    "Las anotaciones de cada verbo":       2,
+    "La idea":                             3
+  };
+  const ENTRA = {
+    "Creamos demo7":
+      `Dejamos la teoría y empezamos a construir. Arrancamos en el <b>nivel 1</b>:
+       lo primero es dar a cada cosa del dominio su propia dirección.`,
+    "Las anotaciones de cada verbo":
+      `Subimos al <b>nivel 2</b>. Ya teníamos recursos con su URL; a partir de aquí
+       cada operación usa <b>el verbo de HTTP que le corresponde</b> y responde con
+       <b>el código de estado adecuado</b>. En este escalón nos quedamos durante casi
+       todo el resto del tema: es donde está la inmensa mayoría de los servicios reales.`,
+    "La idea":
+      `Último escalón. Todo lo anterior sigue en pie; el <b>nivel 3</b> solo añade una
+       cosa: que la respuesta traiga <b>los enlaces</b> a lo que el cliente puede hacer
+       a continuación, para que no tenga que construir las URL a mano.`
+  };
+
+  let actual = -1;
+  (window.UNIT || []).forEach(c => c.sections.forEach(se => se.steps.forEach(st => {
+    const n = POR_TITULO[st.t];
+    if (n !== undefined) {
+      if (n !== actual && ENTRA[st.t]) st.nvEntra = ENTRA[st.t];
+      actual = n;
+    }
+    if (st.nv === undefined) st.nv = actual;
+  })));
+
+  window.NIVELES = [
+    { n:0, t:"El pantano del POX",  d:"Un punto de acceso y un verbo para todo" },
+    { n:1, t:"Recursos",            d:"Cada cosa del dominio, con su propia URL" },
+    { n:2, t:"Verbos HTTP",         d:"El verbo dice qué haces; el código, cómo ha ido" },
+    { n:3, t:"HATEOAS",             d:"La respuesta trae los enlaces a lo siguiente" }
+  ];
+})();

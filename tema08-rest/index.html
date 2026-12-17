@@ -196,6 +196,44 @@ table.grid td.on{background:var(--hl)}
 .console .inf{color:var(--info)}.console .warn{color:var(--warnc)}
 
 
+
+/* --- los niveles de Richardson --- */
+.n0{--nvc:#8b8b8b}.n1{--nvc:#c9a227}.n2{--nvc:#4caf50}.n3{--nvc:#42a5f5}
+.nvbadge{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:650;
+  padding:3px 10px 3px 7px;border-radius:999px;border:1px solid var(--nvc,var(--bd));
+  color:var(--nvc,var(--dim));background:color-mix(in srgb, var(--nvc,#888) 12%, transparent);
+  white-space:nowrap}
+.nvbadge[hidden]{display:none}
+.nvbadge .dot{width:14px;height:14px;border-radius:50%;background:var(--nvc);color:#0b0b0b;
+  font-family:var(--mono);font-size:9.5px;font-weight:800;display:grid;place-items:center}
+.nvbadge small{font-weight:500;opacity:.78}
+.nvchip{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;
+  padding:2px 9px;border-radius:999px;border:1px solid var(--nvc);color:var(--nvc);
+  background:color-mix(in srgb, var(--nvc) 12%, transparent);white-space:nowrap}
+.nvsube{display:flex;gap:11px;align-items:flex-start;margin:0 0 14px;padding:11px 13px;
+  border-radius:9px;border:1px solid var(--nvc,var(--bd));
+  background:color-mix(in srgb, var(--nvc,#888) 9%, transparent)}
+.nvsube .step{flex-shrink:0;width:26px;height:26px;border-radius:7px;background:var(--nvc);
+  color:#0b0b0b;font-family:var(--mono);font-weight:800;font-size:13px;display:grid;place-items:center}
+.nvsube .tx{font-size:12.5px;line-height:1.6;color:var(--tx)}
+.nvsube .tx b{color:var(--nvc)}
+.nvsube .lbl{display:block;font-size:9.5px;letter-spacing:1px;text-transform:uppercase;
+  color:var(--nvc);font-weight:700;margin-bottom:2px}
+
+/* la escalera del paso 2 */
+.escalera{display:flex;flex-direction:column;gap:7px;margin:16px 0}
+.esc{display:flex;gap:12px;align-items:flex-start;padding:11px 13px;border-radius:9px;
+  border:1px solid var(--bd);border-left:3px solid var(--nvc);background:var(--sunken)}
+.esc:nth-child(1){margin-left:0}.esc:nth-child(2){margin-left:16px}
+.esc:nth-child(3){margin-left:32px}.esc:nth-child(4){margin-left:48px}
+.esc .num{flex-shrink:0;width:28px;height:28px;border-radius:8px;background:var(--nvc);color:#0b0b0b;
+  font-family:var(--mono);font-weight:800;font-size:14px;display:grid;place-items:center}
+.esc b{font-size:13px;color:var(--bright)}
+.esc i{font-style:normal;font-size:11px;color:var(--nvc);font-weight:650;margin-left:6px}
+.esc em{display:block;font-style:normal;font-size:12px;color:var(--dim);line-height:1.55;margin:3px 0 5px}
+.esc code{display:inline-block;font-family:var(--mono);font-size:11px;color:var(--str);
+  background:var(--bg);border:1px solid var(--bd);border-radius:5px;padding:2px 7px}
+
 /* --- cliente REST --- */
 .api{display:flex;flex-direction:column;height:100%;min-height:0}
 .apibar{display:flex;gap:7px;padding:10px 12px;background:var(--chrome);border-bottom:1px solid var(--bd);flex-shrink:0}
@@ -475,6 +513,7 @@ pre.json{margin:0;padding:12px 14px 40px;font-family:var(--mono);font-size:11.5p
       <button data-view="teoria">Teoría</button>
     </nav>
     <div class="right">
+      <button class="nvbadge" id="nvBadge" title="El escalón de Richardson en el que estamos"></button>
       <span class="unit"><b>Unidad 8</b> · Servicios REST con Spring Boot</span>
       <button class="pill" id="btnTheme" title="Cambiar tema">◐ <span id="themeLbl">Oscuro</span></button>
     </div>
@@ -601,7 +640,7 @@ pre.json{margin:0;padding:12px 14px 40px;font-family:var(--mono);font-size:11.5p
 <script src="code.js?v=2"></script>
 <script src="api.js?v=2"></script>
 <script src="base.js?v=1"></script>
-  <script src="content.js?v=2"></script>
+  <script src="content.js?v=3"></script>
 <script>
 /* =================== GUION =================== */
 const STEPS = [];
@@ -763,7 +802,7 @@ function renderSide(){
   b.style.padding = (S.side==="api") ? "0" : "";
   if(S.side==="api"){ b.innerHTML = apiHTML(); return; }
   if(S.side==="shots"){ b.innerHTML = shotsHTML(st); return; }
-  b.innerHTML = askHTML(st) + `<div class="tcard" style="padding:0;max-width:none;font-size:13px">${st.h||""}</div>`;
+  b.innerHTML = nvHTML(st) + askHTML(st) + `<div class="tcard" style="padding:0;max-width:none;font-size:13px">${st.h||""}</div>`;
 }
 function shotsHTML(st){
   const list = st.img||[];
@@ -864,12 +903,29 @@ function renderView(){
   const tc = document.getElementById("tcard");
   if(v!=="teoria") tc.innerHTML = "";   // si no se ve, que no deje botones sueltos en el DOM
   if(v==="teoria") tc.innerHTML =
-    `<div class="kicker">${esc(st.ch)} · ${esc(st.sec)}</div><h3>${esc(st.t)}</h3>${askHTML(st)}${st.h||""}`;
+    `<div class="kicker">${esc(st.ch)} · ${esc(st.sec)}</div><h3>${esc(st.t)}</h3>${nvHTML(st)}${askHTML(st)}${st.h||""}`;
 }
 
 /* =================== GUÍA =================== */
+function nvBadge(){
+  const st = step(), n = st.nv;
+  const b = document.getElementById("nvBadge");
+  const info = (window.NIVELES||[]).find(x=>x.n===n);
+  if(!info){ b.hidden = true; return; }
+  b.hidden = false;
+  b.className = "nvbadge n"+n;
+  b.title = "Nivel "+n+" de Richardson: "+info.d;
+  b.innerHTML = `<span class="dot">${n}</span>Nivel ${n} <small>· ${esc(info.t)}</small>`;
+}
+/* Cuando un paso sube de escalón, lo decimos antes que nada. */
+function nvHTML(st){
+  if(!st.nvEntra) return "";
+  return `<div class="nvsube n${st.nv}"><span class="step">${st.nv}</span>
+    <div class="tx"><span class="lbl">Subimos de escalón</span>${st.nvEntra}</div></div>`;
+}
 function renderGuide(){
   const st = step();
+  nvBadge();
   document.getElementById("gsec").textContent = st.sec;
   document.getElementById("gtext").innerHTML = `<b>${esc(st.t)}.</b> <em>${esc(st.n||"")}</em>`;
   document.getElementById("gstep").textContent = (S.i+1)+"/"+STEPS.length;

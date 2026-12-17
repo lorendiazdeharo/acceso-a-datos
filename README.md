@@ -62,7 +62,7 @@ de la barra de herramientas.
 
 ### Tema 8 · Servicios REST
 
-Tutorial de 50 pasos repartidos en cinco capítulos:
+Tutorial de 51 pasos repartidos en cinco capítulos:
 
 1. ¿Qué es REST? — los niveles 0 a 3, los verbos HTTP, códigos de estado y tipos MIME
 2. Anotaciones de Spring Boot — `@RestController`, `@RequestMapping` y los DTO con Jackson
