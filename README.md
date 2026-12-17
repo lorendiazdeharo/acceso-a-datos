@@ -36,6 +36,8 @@ inglés con una voz inglesa. Velocidad, tono y voz son configurables.
 
 **Explora por tu cuenta:** cualquier clase o interfaz del Package Explorer se puede
 abrir en el editor en cualquier momento, y volver después al paso donde estabas.
+El código es el del proyecto real: `demo5` como punto de partida y `demo6` a partir
+del momento en que se añade JPA. El Package Explorer va creciendo con la unidad.
 
 **Preguntas de comprensión:** varios pasos plantean una pregunta antes de dar la
 respuesta, para que te pares a pensar.
@@ -86,6 +88,7 @@ Y abre `http://localhost:8000`.
     ├── index.html      El IDE simulado
     ├── code.js         Código fuente de las clases y estado de la BD
     ├── content.js      El guion: 70 pasos con explicación y narración
-    ├── extra.js        Resto de clases del proyecto, para poder explorarlas
+    ├── real.js         Código real del proyecto demo5 (clases, DTOs, vistas)
+    ├── extra.js        Clases que aparecen a lo largo de la unidad
     └── img/            58 capturas de los apuntes
 ```

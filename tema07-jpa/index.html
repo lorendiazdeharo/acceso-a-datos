@@ -527,7 +527,7 @@ table.grid td.on{background:var(--hl)}
   </section>
 
   <footer class="status">
-    <span>⚙ demo6</span><span class="sep">›</span><span id="stPath">src/main/java</span>
+    <span id="stProj">⚙ demo5</span><span class="sep">›</span><span id="stPath">src/main/java</span>
     <span class="sep">›</span><span id="stFile">Cliente.java</span>
     <div class="right">
       <span id="stLine">Línea 1 : 1</span><span class="sep">|</span>
@@ -558,9 +558,10 @@ table.grid td.on{background:var(--hl)}
   <div class="tocfoot">← → entre pasos · espacio narra · T temario · Esc cierra</div>
 </aside>
 
-<script src="code.js?v=2"></script>
-<script src="extra.js?v=2"></script>
-<script src="content.js?v=2"></script>
+<script src="code.js?v=3"></script>
+<script src="extra.js?v=3"></script>
+<script src="real.js?v=3"></script>
+<script src="content.js?v=3"></script>
 <script>
 /* =================== GUION =================== */
 const STEPS = [];
@@ -611,6 +612,7 @@ function hl(line, lang){
 const step = () => STEPS[S.i];
 const curFile = () => S.explore ? S.explore : step().file;
 const curLines = () => S.explore ? [] : (step().lines||[]);
+const proj = () => (step().tree ?? 0) === 0 ? "demo5" : "demo6";
 
 /* =================== ÁRBOL =================== */
 const ICONS = {J:["cls","C"], I:["int","I"]};
@@ -619,7 +621,7 @@ function renderTree(){
   const rows = TREES[st.tree ?? 0] || TREES[0];
   const cur = curFile() ? CODE[curFile()] : null;
   const on = n => cur && cur.name===n ? " on" : "";
-  let h = `<div class="tn" style="--ind:6px"><span class="caret">▾</span><span class="ic prj">P</span><b style="color:var(--bright)">demo6</b></div>`;
+  let h = `<div class="tn" style="--ind:6px"><span class="caret">▾</span><span class="ic prj">P</span><b style="color:var(--bright)">${proj()}</b></div>`;
   h += `<div class="tn" style="--ind:20px"><span class="caret">▾</span><span class="ic src">S</span>src/main/java</div>`;
   rows.forEach(r=>{
     const parts = r.split("|");
@@ -631,7 +633,7 @@ function renderTree(){
   });
   h += `<div class="tn" style="--ind:20px"><span class="caret">▾</span><span class="ic src">S</span>src/main/resources</div>`;
   h += `<div class="tn" style="--ind:34px"><span class="caret">▾</span><span class="ic pkg">P</span>templates</div>`;
-  ["clientes.html","clienteform.html","clienteshow.html","cuentas.html"].forEach(n=>{
+  (TPL[st.tree ?? 0] || TPL[0]).forEach(n=>{
     h += `<div class="tn f${on(n)}" style="--ind:50px" data-tfile="${n}"><span class="caret"></span><span class="ic htm">H</span>${n}</div>`;
   });
   h += `<div class="tn f${on("application.properties")}" style="--ind:34px" data-tfile="application.properties"><span class="caret"></span><span class="ic cfg">≡</span>application.properties</div>`;
@@ -672,11 +674,11 @@ function renderEditor(){
   if(!f){
     document.getElementById("code").innerHTML="";
     document.getElementById("crumbs").innerHTML="";
-    document.getElementById("wintitle").innerHTML = `<span class="ws">workspace-ad — </span><b>demo6</b>`;
+    document.getElementById("wintitle").innerHTML = `<span class="ws">workspace-ad — </span><b>${proj()}</b>`;
     return;
   }
   document.getElementById("crumbs").innerHTML =
-    `<span>⚙ demo6</span><i>›</i><span>${esc(f.path)}</span><i>›</i><span style="color:var(--tx)">${esc(f.name)}</span>`;
+    `<span>⚙ ${proj()}</span><i>›</i><span>${esc(f.path)}</span><i>›</i><span style="color:var(--tx)">${esc(f.name)}</span>`;
 
   const lines = curLines();
   const map = (MAPS[fid]||{});
@@ -691,10 +693,11 @@ function renderEditor(){
 
   document.getElementById("stFile").textContent = f.name;
   document.getElementById("stPath").textContent = f.path;
+  document.getElementById("stProj").textContent = "⚙ " + proj();
   document.getElementById("stLine").textContent = "Línea " + (lines[0]||1) + " : 1";
   const dir = f.path.startsWith("com.") ? "src/main/java/"+f.path.replace(/\./g,"/") : f.path;
   document.getElementById("wintitle").innerHTML =
-    `<span class="ws">workspace-ad — demo6/${esc(dir)}/</span><b>${esc(f.name)}</b>`;
+    `<span class="ws">workspace-ad — ${proj()}/${esc(dir)}/</span><b>${esc(f.name)}</b>`;
   if(!lines.length) document.getElementById("code").scrollTop = 0;
 }
 
@@ -852,7 +855,7 @@ function renderBottom(){
   const body = document.getElementById("bvbody");
   if(S.bv==="console") body.innerHTML = consoleHTML(st);
   else if(S.bv==="boot") body.innerHTML = `<div class="boot">
-      <div class="b"><span class="st${S.running?"":" off"}"></span><b style="color:var(--bright)">demo6</b>
+      <div class="b"><span class="st${S.running?"":" off"}"></span><b style="color:var(--bright)">${proj()}</b>
         <span class="p">[${S.running?"ejecutando · puerto 8888":"detenida"}]</span>
         <span style="margin-left:auto" class="p">▶ ■ ⟳ ⏿</span></div>
       ${S.running?`<div class="b" style="padding-left:24px"><span class="p">http://localhost:8888/clientes</span></div>`:""}

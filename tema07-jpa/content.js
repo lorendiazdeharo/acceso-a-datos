@@ -68,36 +68,84 @@ window.CAPS = {
 
 /* estados del Package Explorer */
 window.TREES = {
-  0:["com.example.demo|Demo6Application.java:J",
-     "com.example.demo.model.dto|ClienteDTO.java:J",
-     "com.example.demo.repository.dao|ClienteRepository.java:I|ClienteRepositoryImpl.java:J",
-     "com.example.demo.repository.entity|Cliente.java:J|Recomendacion.java:J",
-     "com.example.demo.service|ClienteService.java:I|ClienteServiceImpl.java:J",
-     "com.example.demo.web.controller|ClienteController.java:J"],
-  1:["com.example.demo|Demo6Application.java:J",
-     "com.example.demo.model.dto|ClienteDTO.java:J",
-     "com.example.demo.repository.dao|ClienteRepository.java:I|RecomendacionRepository.java:I",
-     "com.example.demo.repository.entity|Cliente.java:J|Recomendacion.java:J",
-     "com.example.demo.service|ClienteService.java:I|ClienteServiceImpl.java:J",
-     "com.example.demo.web.controller|ClienteController.java:J"],
-  2:["com.example.demo|Demo6Application.java:J",
-     "com.example.demo.model.dto|ClienteDTO.java:J|CuentaDTO.java:J",
-     "com.example.demo.repository.dao|ClienteRepository.java:I|CuentaRepository.java:I|RecomendacionRepository.java:I",
-     "com.example.demo.repository.entity|Cliente.java:J|Cuenta.java:J|Recomendacion.java:J",
-     "com.example.demo.service|ClienteService.java:I|ClienteServiceImpl.java:J|CuentaService.java:I|CuentaServiceImpl.java:J",
-     "com.example.demo.web.controller|ClienteController.java:J|CuentaController.java:J"],
-  3:["com.example.demo|Demo6Application.java:J",
-     "com.example.demo.model.dto|ClienteDTO.java:J|CuentaDTO.java:J|DireccionDTO.java:J",
-     "com.example.demo.repository.dao|ClienteRepository.java:I|CuentaRepository.java:I|DireccionRepository.java:I|RecomendacionRepository.java:I",
-     "com.example.demo.repository.entity|Cliente.java:J|Cuenta.java:J|Direccion.java:J|Recomendacion.java:J",
-     "com.example.demo.service|ClienteService.java:I|ClienteServiceImpl.java:J|CuentaService.java:I|CuentaServiceImpl.java:J|DireccionService.java:I|DireccionServiceImpl.java:J",
-     "com.example.demo.web.controller|ClienteController.java:J|CuentaController.java:J"],
-  4:["com.example.demo|Demo6Application.java:J",
-     "com.example.demo.model.dto|ClienteDTO.java:J|ClienteDireccionDTO.java:J|CuentaDTO.java:J|DireccionDTO.java:J",
-     "com.example.demo.repository.dao|ClienteRepository.java:I|CustomCuentaRepository.java:I|CustomCuentaRepositoryImpl.java:J|CuentaRepository.java:I|DireccionRepository.java:I|RecomendacionRepository.java:I",
-     "com.example.demo.repository.entity|Cliente.java:J|ClienteDireccion.java:J|Cuenta.java:J|Direccion.java:J|Recomendacion.java:J",
-     "com.example.demo.service|ClienteService.java:I|ClienteServiceImpl.java:J|CuentaService.java:I|CuentaServiceImpl.java:J|DireccionService.java:I|DireccionServiceImpl.java:J",
-     "com.example.demo.web.controller|ClienteController.java:J|CuentaController.java:J"]
+ "0": [
+  "com.example.demo|Demo5Application.java:J",
+  "com.example.demo.model.dto|ClienteDTO.java:J|RecomendacionDTO.java:J",
+  "com.example.demo.repository.dao|ClienteRepository.java:I|ClienteRepositoryImpl.java:J",
+  "com.example.demo.repository.entity|Cliente.java:J|Recomendacion.java:J",
+  "com.example.demo.service|ClienteService.java:I|ClienteServiceImpl.java:J",
+  "com.example.demo.web.controller|ClienteController.java:J|IndexController.java:J"
+ ],
+ "1": [
+  "com.example.demo|Demo6Application.java:J",
+  "com.example.demo.model.dto|ClienteDTO.java:J|RecomendacionDTO.java:J",
+  "com.example.demo.repository.dao|ClienteRepository.java:I|RecomendacionRepository.java:I",
+  "com.example.demo.repository.entity|Cliente.java:J|Recomendacion.java:J",
+  "com.example.demo.service|ClienteService.java:I|ClienteServiceImpl.java:J",
+  "com.example.demo.web.controller|ClienteController.java:J|IndexController.java:J"
+ ],
+ "2": [
+  "com.example.demo|Demo6Application.java:J",
+  "com.example.demo.model.dto|ClienteDTO.java:J|CuentaDTO.java:J|RecomendacionDTO.java:J",
+  "com.example.demo.repository.dao|ClienteRepository.java:I|CuentaRepository.java:I|RecomendacionRepository.java:I",
+  "com.example.demo.repository.entity|Cliente.java:J|Cuenta.java:J|Recomendacion.java:J",
+  "com.example.demo.service|ClienteService.java:I|ClienteServiceImpl.java:J|CuentaService.java:I|CuentaServiceImpl.java:J",
+  "com.example.demo.web.controller|ClienteController.java:J|CuentaController.java:J|IndexController.java:J"
+ ],
+ "3": [
+  "com.example.demo|Demo6Application.java:J",
+  "com.example.demo.model.dto|ClienteDTO.java:J|CuentaDTO.java:J|DireccionDTO.java:J|RecomendacionDTO.java:J",
+  "com.example.demo.repository.dao|ClienteRepository.java:I|CuentaRepository.java:I|DireccionRepository.java:I|RecomendacionRepository.java:I",
+  "com.example.demo.repository.entity|Cliente.java:J|Cuenta.java:J|Direccion.java:J|Recomendacion.java:J",
+  "com.example.demo.service|ClienteService.java:I|ClienteServiceImpl.java:J|CuentaService.java:I|CuentaServiceImpl.java:J|DireccionService.java:I|DireccionServiceImpl.java:J",
+  "com.example.demo.web.controller|ClienteController.java:J|CuentaController.java:J|IndexController.java:J"
+ ],
+ "4": [
+  "com.example.demo|Demo6Application.java:J",
+  "com.example.demo.model.dto|ClienteDTO.java:J|ClienteDireccionDTO.java:J|CuentaDTO.java:J|DireccionDTO.java:J|RecomendacionDTO.java:J",
+  "com.example.demo.repository.dao|ClienteRepository.java:I|CuentaRepository.java:I|CustomCuentaRepository.java:I|CustomCuentaRepositoryImpl.java:J|DireccionRepository.java:I|RecomendacionRepository.java:I",
+  "com.example.demo.repository.entity|Cliente.java:J|ClienteDireccion.java:J|Cuenta.java:J|Direccion.java:J|Recomendacion.java:J",
+  "com.example.demo.service|ClienteService.java:I|ClienteServiceImpl.java:J|CuentaService.java:I|CuentaServiceImpl.java:J|DireccionService.java:I|DireccionServiceImpl.java:J",
+  "com.example.demo.web.controller|ClienteController.java:J|CuentaController.java:J|IndexController.java:J"
+ ]
+};
+
+window.TPL = {
+ "0": [
+  "index.html",
+  "clientes.html",
+  "clienteshow.html",
+  "clienteform.html"
+ ],
+ "1": [
+  "index.html",
+  "clientes.html",
+  "clienteshow.html",
+  "clienteform.html"
+ ],
+ "2": [
+  "index.html",
+  "clientes.html",
+  "clienteshow.html",
+  "clienteform.html",
+  "cuentas.html"
+ ],
+ "3": [
+  "index.html",
+  "clientes.html",
+  "clienteshow.html",
+  "clienteform.html",
+  "cuentas.html",
+  "direcciones.html"
+ ],
+ "4": [
+  "index.html",
+  "clientes.html",
+  "clienteshow.html",
+  "clienteform.html",
+  "cuentas.html",
+  "direcciones.html"
+ ]
 };
 
 /* mapeo columna → líneas de código, por fichero mostrado */
@@ -136,7 +184,7 @@ window.UNIT = [
          </div>
          <p class="warn">A esta falta de correspondencia se la conoce como <b>desfase objeto-relacional</b> (<i>object-relational impedance mismatch</i>).</p>` },
 
-    { t:"Así era Cliente.java sin JPA",  img:["jdbc-manual"], file:"Cliente@0", lines:[10,11,12,13,14,15,16], view:"split", db:"clientes", tree:0,
+    { t:"Así era Cliente.java sin JPA",  img:["jdbc-manual"], file:"Cliente@0", lines:[10, 11, 12, 13, 14, 15, 16], view:"split", db:"clientes", tree:0,
       n:"En la unidad anterior la clase Cliente era un simple objeto Java con sus atributos. Para guardarla en la base de datos teníamos que ir leyendo atributo a atributo y escribirlos a mano en la sentencia de inserción. Y al revés para leerlos.",
       h:`<p>Fíjate en la clase de la unidad anterior y en la tabla de la derecha: cada atributo tiene que corresponderse con una columna.</p>
          <p>Sin un mapeador, el programador tiene que hacer <b>a mano</b>, mediante los <i>getters</i> y <i>setters</i>, la correspondencia entre cada atributo y cada campo — cada vez que lee o escribe un objeto.</p>` },
@@ -172,9 +220,15 @@ window.UNIT = [
              </ul>
            </li>
          </ol>
-         <p><b>Spring Dev Tools</b> reinicia la aplicación sola cada vez que cambias el código, así que no hace falta volver a desplegarla.</p>` },
+         <p><b>Spring Dev Tools</b> reinicia la aplicación sola cada vez que cambias el código, así que no hace falta volver a desplegarla.</p>
+         <p class="warn"><b>Ojo con la versión de Spring Boot.</b> El proyecto de partida, <code>demo5</code>, usa
+            Spring Boot <b>2.7.5</b>, donde las anotaciones de JPA viven en <code>javax.persistence</code>.
+            Al crear <code>demo6</code> hoy obtendrás Spring Boot <b>3.x</b>, donde pasan a llamarse
+            <code>jakarta.persistence</code>. Todo el código de esta unidad usa <code>jakarta</code>;
+            si tu proyecto se quedó en 2.7, cambia <code>jakarta</code> por <code>javax</code> en los imports
+            y todo lo demás funciona igual.</p>` },
 
-    { t:"Las dependencias en pom.xml", file:"pom", lines:[2,3,4,5,20,21,22,23,24], view:"code", tree:0,
+    { t:"Las dependencias en pom.xml", file:"pom", lines:[22, 40, 34], view:"code", tree:0,
       n:"Si abrimos el fichero pom punto xml podemos comprobar que se han añadido las nuevas dependencias: spring boot starter data jpa y mysql connector jota.",
       h:`<p>Las dos dependencias clave son:</p>
          <ul>
@@ -184,9 +238,12 @@ window.UNIT = [
          <p><b>Spring Data JPA</b> es el módulo de Spring que facilita el acceso a datos: puede hablar con bases relacionales vía JPA o JDBC, con NoSQL como MongoDB o Neo4J, o incluso con directorios LDAP.</p>` },
 
     { t:"Copiamos lo que ya teníamos",  img:["tree-paquetes", "tree-templates"], view:"teoria", tree:0,
-      n:"Copiamos al proyecto nuevo todos los paquetes del proyecto anterior menos com punto example punto demo, que contiene la clase principal. También copiamos la carpeta templates y el contenido de application punto properties.",
+      n:"Copiamos al proyecto nuevo todos los paquetes del proyecto anterior menos com punto example punto demo, que es el que contiene la clase principal. También copiamos la carpeta templates entera, con index, clientes, clienteshow y clienteform, y el contenido de application punto properties.",
       h:`<ol>
-          <li>Copiamos <b>todos los paquetes</b> del proyecto anterior <b>menos</b> <code>com.example.demo</code>, que contiene la clase principal de la aplicación.</li>
+          <li>Copiamos <b>todos los paquetes</b> del proyecto anterior (<code>model.dto</code>, <code>repository.dao</code>,
+              <code>repository.entity</code>, <code>service</code> y <code>web.controller</code>) <b>menos</b>
+              <code>com.example.demo</code>, que contiene la clase principal: en <code>demo5</code> se llama
+              <code>Demo5Application</code> y en el proyecto nuevo ya existe <code>Demo6Application</code>.</li>
           <li>Copiamos el contenido de la carpeta <code>templates</code>.</li>
           <li>Copiamos el contenido de <code>application.properties</code>:
             <pre class="mini">aplicacion.nombre = Gesti\\u00f3n integral
@@ -286,9 +343,12 @@ server.port = 8888</pre></li>
   ]},
 
   { id:"s6", title:"Modificando los repositorios", steps:[
-    { t:"El repositorio que teníamos", file:"ClienteRepository@0", lines:[7,8,9,10,11,12,13], view:"code", tree:0,
+    { t:"El repositorio que teníamos", file:"ClienteRepository@0", lines:[9, 10, 11, 12], view:"code", tree:0,
       n:"Hasta ahora el repositorio era un array list estático. Teníamos una interfaz con las operaciones y una clase que las implementaba a mano.",
-      h:`<p>Hasta ahora el origen de datos era un <code>ArrayList</code> estático. Teníamos esta interfaz y una clase <code>ClienteRepositoryImpl.java</code> que la implementaba.</p>
+      h:`<p>Hasta ahora el origen de datos era un <code>ArrayList</code> estático. Teníamos esta interfaz y una clase
+    <code>ClienteRepositoryImpl.java</code> que la implementaba: ábrela en el árbol y verás el bloque
+    <code>static</code> que creaba a mano a Antonio López, Belén Cuenca, Juan Pérez, María Rodríguez y
+    Juan Gómez-Jurado con sus recomendaciones.</p>
          <p>Ahora el origen tiene que ser la base de datos.</p>` },
 
     { t:"JpaRepository lo hace por nosotros", q:{q:"¿Dónde está el código de findAll(), save() o deleteById()?", a:"En ninguna clase tuya. Spring Data genera la implementación en tiempo de ejecución a partir de la interfaz. Por eso puedes borrar ClienteRepositoryImpl: ya no tiene nada que implementar."}, file:"ClienteRepository@1", lines:[9,10,11], view:"code", tree:1,
@@ -318,7 +378,7 @@ server.port = 8888</pre></li>
       n:"Si tenemos repositorio para la entidad Cliente, también tenemos que definirlo para la entidad Recomendacion, siguiendo los mismos pasos.",
       h:`<p>Mismos pasos, cambiando la entidad y el tipo de la clave: <code>JpaRepository&lt;Recomendacion, Long&gt;</code>.</p>` },
 
-    { t:"El error en ClienteServiceImpl: Optional",  img:["sts-errores"], file:"ClienteServiceImpl@1", lines:[40,41,42,43,44,45,46], view:"split", db:"clientes", tree:1,
+    { t:"El error en ClienteServiceImpl: Optional",  img:["sts-errores"], file:"ClienteServiceImpl@1", lines:[51, 52, 53, 54, 55], view:"split", db:"clientes", tree:1,
       log:["err|ClienteServiceImpl.java: Type mismatch: cannot convert from Optional<Cliente> to Cliente",
            "err|The method findById(Long) in the type CrudRepository<Cliente,Long> is not applicable for the arguments (Cliente)"],
       n:"Al cambiar el repositorio aparecen errores en ClienteServiceImpl. El método findById ya no devuelve un Cliente, sino un Optional de Cliente. Y ya no recibe un Cliente como parámetro, sino un Long, que es el id.",
@@ -334,7 +394,7 @@ server.port = 8888</pre></li>
            <li><code>orElse(x)</code> — retorna <code>x</code> si no hay valor.</li>
          </ul>` },
 
-    { t:"El id oculto de la recomendación", file:"clienteform", lines:[38,39,40,41,42], view:"split", db:"recomendaciones", tree:1,
+    { t:"El id oculto de la recomendación", file:"clienteform@2", lines:[50, 51], view:"split", db:"recomendaciones", tree:1,
       n:"Si probamos ahora, la aplicación funciona pero no podemos dar de alta ni modificar clientes. Al recoger el cliente en el post también recoge la recomendación, pero no tenemos su id. Por eso añadimos a la vista un campo oculto con el id de la recomendación.",
       h:`<p>La aplicación arranca, pero <b>no se pueden dar de alta ni modificar clientes</b>: al recoger el cliente en el <code>POST</code> también se recoge la recomendación, pero sin su <code>id</code>.</p>
          <p>La solución es añadir un campo oculto a <code>clienteform.html</code>:</p>
@@ -352,7 +412,7 @@ server.port = 8888</pre></li>
       h:`<p>Botón derecho sobre el proyecto → <b>Run As → Spring Boot App</b>, y abrimos <code>http://localhost:8888/clientes</code>.</p>
          <p>En la <b>consola del IDE</b> aparece el <code>SELECT</code> que ha generado Hibernate. Nosotros no lo hemos escrito: lo ha deducido de <code>@Table</code> y <code>@Column</code>.</p>` },
 
-    { t:"Alta, consulta y baja",  app:["app-lista", "app-ver", "app-nuevo", "app-tras-crear", "app-tras-borrar"], run:true, view:"browser", tree:1, file:"clienteform", lines:[],
+    { t:"Alta, consulta y baja",  app:["app-lista", "app-ver", "app-nuevo", "app-tras-crear", "app-tras-borrar"], run:true, view:"browser", tree:1, file:"clienteform@2", lines:[],
       n:"Probamos la aplicación completa: listamos clientes, consultamos el cliente con id tres, creamos un cliente nuevo, volvemos a la lista y eliminamos un cliente.",
       h:`<p>Recorrido de prueba de los apuntes:</p>
          <ol>

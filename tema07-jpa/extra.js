@@ -439,43 +439,4 @@ public class ClienteDireccionDTO implements Serializable {
 </body>
 </html>`},
 
-"clienteshowHtml": { name:"clienteshow.html", path:"src/main/resources/templates", lang:"html", src:
-`<!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head>
-<meta charset="UTF-8">
-<title>Datos del cliente</title>
-</head>
-<body>
-    <h1>Datos del cliente</h1>
-
-    <table border="0">
-        <tr><td>id</td><td>:</td>
-            <td th:text="\${clienteDTO.id}"></td></tr>
-        <tr><td>Nombre</td><td>:</td>
-            <td th:text="\${clienteDTO.nombre}"></td></tr>
-        <tr><td>Apellidos</td><td>:</td>
-            <td th:text="\${clienteDTO.apellidos}"></td></tr>
-        <tr><td>NIF</td><td>:</td>
-            <td th:text="\${clienteDTO.nif}"></td></tr>
-        <tr><td>Correo electrónico</td><td>:</td>
-            <td th:text="\${clienteDTO.email}"></td></tr>
-        <tr><td>Recomendación</td><td>:</td>
-            <td th:text="\${clienteDTO.recomendacionDTO.observaciones}"></td></tr>
-    </table>
-    <br>
-    <a th:href="@{/clientes}">Volver a la lista de clientes</a>
-</body>
-</html>`}
-
 });
-
-/* nombre de fichero -> id en CODE (para abrirlos desde el árbol) */
-window.BYNAME = (function(){
-  const m = {};
-  for (const [id, f] of Object.entries(window.CODE)) {
-    // la última versión de cada fichero gana (Cliente@5 sobre Cliente@1)
-    m[f.name] = id;
-  }
-  return m;
-})();
