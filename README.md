@@ -13,6 +13,7 @@ al mismo tiempo.
 | Tema | Título | Enlace |
 |------|--------|--------|
 | 7 | Mapeo Objeto-Relacional con JPA en Spring Boot | [Abrir](https://lorendiazdeharo.github.io/acceso-a-datos/tema07-jpa/) |
+| 8 | Servicios REST con Spring Boot | [Abrir](https://lorendiazdeharo.github.io/acceso-a-datos/tema08-rest/) |
 
 ### Tema 7 · JPA en Spring Boot
 
@@ -58,6 +59,25 @@ marcada del editor se ilumina su columna.
 Los paneles se pueden redimensionar arrastrando los separadores verticales.
 El navegador no muestra nada hasta que arrancas la aplicación con el botón ▶
 de la barra de herramientas.
+
+### Tema 8 · Servicios REST
+
+Tutorial de 50 pasos repartidos en cinco capítulos:
+
+1. ¿Qué es REST? — los niveles 0 a 3, los verbos HTTP, códigos de estado y tipos MIME
+2. Anotaciones de Spring Boot — `@RestController`, `@RequestMapping` y los DTO con Jackson
+3. Las operaciones REST — GET, POST, PUT, DELETE y paginación
+4. Errores y validación — `@RestControllerAdvice`, `ApiErrorDTO` y Bean Validation
+5. HATEOAS — `EntityModel`, `CollectionModel` y `linkTo(methodOn(...))`
+
+**Cliente REST integrado:** el panel derecho es un cliente tipo Postman que funciona de
+verdad. Eliges el método, la URL y el cuerpo, pulsas Enviar y obtienes la respuesta JSON
+con su código de estado. Las altas, modificaciones y borrados se quedan guardados, así que
+puedes crear un cliente y verlo después en el listado. Hay un botón para devolver los datos
+a su estado inicial.
+
+Tres modos según el punto del tutorial: **sin anotar** (para ver las referencias circulares),
+**nivel 2** (JSON con las colecciones dentro) y **nivel 3** (HATEOAS, con enlaces).
 
 ## Entorno de los ejemplos
 
