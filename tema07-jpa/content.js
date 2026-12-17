@@ -221,12 +221,19 @@ window.UNIT = [
            </li>
          </ol>
          <p><b>Spring Dev Tools</b> reinicia la aplicación sola cada vez que cambias el código, así que no hace falta volver a desplegarla.</p>
-         <p class="warn"><b>Ojo con la versión de Spring Boot.</b> El proyecto de partida, <code>demo5</code>, usa
-            Spring Boot <b>2.7.5</b>, donde las anotaciones de JPA viven en <code>javax.persistence</code>.
-            Al crear <code>demo6</code> hoy obtendrás Spring Boot <b>3.x</b>, donde pasan a llamarse
-            <code>jakarta.persistence</code>. Todo el código de esta unidad usa <code>jakarta</code>;
-            si tu proyecto se quedó en 2.7, cambia <code>jakarta</code> por <code>javax</code> en los imports
-            y todo lo demás funciona igual.</p>` },
+         <p class="warn"><b>Comprueba la versión de Spring Boot: tiene que ser 3.</b> Toda esta unidad
+            usa <code>jakarta.persistence</code>, que es el paquete de Jakarta EE 9 en adelante. Si el
+            asistente te crea el proyecto con Spring Boot 2, esos <i>imports</i> no existirán y nada
+            compilará. En la pantalla del asistente elige una versión <b>3.x</b>, o corrígela después
+            en el <code>pom.xml</code>.</p>
+         <pre class="mini">&lt;parent&gt;
+    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-boot-starter-parent&lt;/artifactId&gt;
+    &lt;version&gt;3.3.4&lt;/version&gt;
+&lt;/parent&gt;</pre>
+         <p class="note">El proyecto de partida <code>demo5</code> venía con Spring Boot 2.7.5, así que
+            <b>no basta con copiar su <code>pom.xml</code></b>: hay que partir del que genera el asistente
+            para la versión 3 y añadirle las dependencias nuevas.</p>` },
 
     { t:"Las dependencias en pom.xml", file:"pom", lines:[22, 40, 34], view:"code", tree:0,
       n:"Si abrimos el fichero pom punto xml podemos comprobar que se han añadido las nuevas dependencias: spring boot starter data jpa y mysql connector jota.",
