@@ -509,15 +509,17 @@ table.grid td.on{background:var(--hl)}
             <h4>Ajustes de voz</h4>
             <label for="selVoice">Voz en español</label>
             <select id="selVoice"></select>
-            <label for="selVoiceEn">Voz en inglés <span style="opacity:.7">(anotaciones)</span></label>
+            <label for="selVoiceEn">Voz en inglés <span style="opacity:.7">(anotaciones · se empareja sola)</span></label>
             <select id="selVoiceEn"></select>
             <label>Velocidad <span class="val" id="rateVal">0,90×</span></label>
             <input type="range" id="rate" min="0.7" max="1.3" step="0.05" value="0.90">
             <label>Tono <span class="val" id="pitchVal">1,00</span></label>
             <input type="range" id="pitch" min="0.8" max="1.3" step="0.05" value="1">
-            <p class="tip">La calidad depende de las voces del sistema. Las que llevan
-               <b>Natural</b>, <b>Neural</b>, <b>Enhanced</b> o <b>Premium</b> en el nombre suenan mucho
-               mejor que las básicas; en Windows se añaden desde Configuración → Hora e idioma → Voz.</p>
+            <p class="tip">La voz inglesa se elige sola para que se parezca a la española: misma familia
+               y mismo timbre (con <b>Mónica</b> suena <b>Samantha</b>). Si la cambias a mano, se respeta tu
+               elección. Las voces <b>Natural</b>, <b>Neural</b>, <b>Enhanced</b> o <b>Premium</b> suenan mucho
+               mejor que las básicas: en macOS se añaden desde Ajustes → Accesibilidad → Contenido hablado →
+               Voz del sistema → Gestionar voces.</p>
           </div>
         </div>
         <button class="nav" id="gMute" title="Silenciar">🔊</button>
@@ -955,15 +957,58 @@ function segments(text){
   return fine.filter(s=>/[\p{L}\p{N}]/u.test(s.t));
 }
 
-let voices=[], vEs=null, vEn=null, speaking=false, queue=[], qi=0, token=0;
-const PREF = /natural|neural|enhanced|premium|siri|google|m[oó]nica|elvira|paulina|helena|lucia|laura|sabina/i;
+let voices=[], vEs=null, vEn=null, enManual=false, speaking=false, queue=[], qi=0, token=0;
+
+/* voces masculinas conocidas, para no emparejar una voz femenina con una masculina */
+const MALE = /\b(jorge|diego|juan|carlos|enrique|pablo|alex|fred|tom|daniel|oliver|aaron|gordon|arthur|rishi|reed|eddy|guy|ryan|david|mark|christopher|male)\b/i;
+/* parejas de la misma familia de voces: española -> inglesa equivalente */
+const PAIR = {
+  "mónica":"samantha", "monica":"samantha", "paulina":"samantha", "marisol":"samantha",
+  "soledad":"samantha", "isabela":"samantha", "esperanza":"samantha",
+  "elvira":"aria", "helena":"aria", "laura":"aria", "sabina":"aria", "dalia":"aria",
+  "jorge":"alex", "diego":"alex", "juan":"alex", "pablo":"guy", "enrique":"guy"
+};
+/* orden de preferencia cuando no hay pareja conocida */
+const ES_ORDER = ["mónica","monica","elvira","paulina","sabina","laura","helena","lucia","google español","google espanol"];
+const EN_ORDER = ["samantha","ava","allison","kate","serena","karen","aria","jenny","zira","google us english"];
+const QUALITY  = /natural|neural|enhanced|premium|siri/i;
+const vendorOf = n => n.includes("google") ? "google" : n.includes("microsoft") ? "microsoft" : "apple";
+
+function pickFrom(list, order){
+  for(const want of order){
+    const f = list.find(v=>v.name.toLowerCase().includes(want));
+    if(f) return f;
+  }
+  return list.find(v=>QUALITY.test(v.name)) || list[0] || null;
+}
+/* elige la voz inglesa más parecida a la española: misma familia, mismo género */
+function matchEnglish(es, enList){
+  if(!enList.length) return null;
+  if(!es) return pickFrom(enList, EN_ORDER);
+  const n = es.name.toLowerCase();
+  for(const k in PAIR){
+    if(n.includes(k)){
+      const f = enList.find(v=>v.name.toLowerCase().includes(PAIR[k]));
+      if(f) return f;
+    }
+  }
+  const esMale = MALE.test(n), vend = vendorOf(n);
+  const sameVendor = enList.filter(v=>vendorOf(v.name.toLowerCase())===vend);
+  const pool = sameVendor.length ? sameVendor : enList;
+  const sameGender = pool.filter(v=>MALE.test(v.name.toLowerCase())===esMale);
+  const list = sameGender.length ? sameGender : pool;
+  const native = list.filter(v=>/en[-_](US|GB)/i.test(v.lang));
+  return pickFrom(native.length?native:list, EN_ORDER);
+}
 function pickVoices(){
   voices = (window.speechSynthesis ? speechSynthesis.getVoices() : []) || [];
   const es = voices.filter(v=>/^es/i.test(v.lang));
   const en = voices.filter(v=>/^en/i.test(v.lang));
-  const best = list => list.slice().sort((a,b)=>(PREF.test(b.name)?1:0)-(PREF.test(a.name)?1:0))[0] || null;
-  if(!vEs) vEs = es.find(v=>/es[-_]ES/i.test(v.lang) && PREF.test(v.name)) || best(es) || es[0] || null;
-  if(!vEn) vEn = en.find(v=>/en[-_](US|GB)/i.test(v.lang) && PREF.test(v.name)) || best(en) || en[0] || null;
+  if(!vEs){
+    const esES = es.filter(v=>/es[-_]ES/i.test(v.lang));
+    vEs = pickFrom(esES.length?esES:es, ES_ORDER);
+  }
+  if(!vEn || !enManual) vEn = matchEnglish(vEs, en) || vEn;
   const fill = (sel, list, chosen) => {
     sel.innerHTML = list.map(v=>`<option value="${esc(v.name)}"${chosen&&v.name===chosen.name?" selected":""}>${esc(v.name)} · ${esc(v.lang)}</option>`).join("")
       || `<option>No hay voces disponibles</option>`;
@@ -1204,9 +1249,15 @@ document.getElementById("pitch").addEventListener("input", e=>{
   document.getElementById("pitchVal").textContent = S.pitch.toFixed(2).replace(".",",");
 });
 document.getElementById("selVoice").addEventListener("change", e=>{
-  vEs = voices.find(v=>v.name===e.target.value) || vEs; });
+  vEs = voices.find(v=>v.name===e.target.value) || vEs;
+  if(!enManual){
+    vEn = matchEnglish(vEs, voices.filter(v=>/^en/i.test(v.lang))) || vEn;
+    const sel = document.getElementById("selVoiceEn");
+    if(vEn) sel.value = vEn.name;
+  }
+});
 document.getElementById("selVoiceEn").addEventListener("change", e=>{
-  vEn = voices.find(v=>v.name===e.target.value) || vEn; });
+  vEn = voices.find(v=>v.name===e.target.value) || vEn; enManual = true; });
 
 document.addEventListener("keydown", e=>{
   if(/^(SELECT|INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
