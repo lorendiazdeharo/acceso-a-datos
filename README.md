@@ -16,7 +16,7 @@ al mismo tiempo.
 
 ### Tema 7 · JPA en Spring Boot
 
-Tutorial de 64 pasos repartidos en seis capítulos:
+Tutorial de 70 pasos repartidos en seis capítulos:
 
 1. El desfase objeto-relacional
 2. Comenzando con JPA — configuración, base de datos, conexión, entidades y repositorios
@@ -25,10 +25,20 @@ Tutorial de 64 pasos repartidos en seis capítulos:
 5. Extendiendo los repositorios con `EntityManager`
 6. Mapeando relaciones (2 de 2) — N a N con atributo y fechas
 
-Incluye un IDE simulado al estilo de **Spring Tool Suite** (Package Explorer, editor con
-resaltado de sintaxis, consola, Boot Dashboard), un panel de **MySQL** con las tablas
-reales del esquema `demospringboot`, narración por voz en español y 58 capturas
-extraídas de los apuntes.
+Incluye un entorno de desarrollo simulado (Package Explorer navegable, editor con
+resaltado de sintaxis, consola y Boot Dashboard), un panel de **MySQL** con las tablas
+reales del esquema `demospringboot`, un navegador donde se ve la aplicación en marcha
+y 58 capturas extraídas de los apuntes.
+
+**Narración por voz bilingüe:** el texto se lee en español, pero las anotaciones y los
+términos técnicos (`@OneToMany`, `hashCode`, `mappedBy`, `LAZY`…) se pronuncian en
+inglés con una voz inglesa. Velocidad, tono y voz son configurables.
+
+**Explora por tu cuenta:** cualquier clase o interfaz del Package Explorer se puede
+abrir en el editor en cualquier momento, y volver después al paso donde estabas.
+
+**Preguntas de comprensión:** varios pasos plantean una pregunta antes de dar la
+respuesta, para que te pares a pensar.
 
 **Mapeo bidireccional:** al pulsar una cabecera de columna en la tabla MySQL, el editor
 salta a las líneas de la entidad Java que la mapean; y al revés, pulsando una línea
@@ -42,6 +52,10 @@ marcada del editor se ilumina su columna.
 | `espacio` | Narrar el paso |
 | `T` | Abrir el temario |
 | `Esc` | Cerrar el visor de capturas |
+
+Los paneles se pueden redimensionar arrastrando los separadores verticales.
+El navegador no muestra nada hasta que arrancas la aplicación con el botón ▶
+de la barra de herramientas.
 
 ## Entorno de los ejemplos
 
@@ -71,6 +85,7 @@ Y abre `http://localhost:8000`.
 └── tema07-jpa/
     ├── index.html      El IDE simulado
     ├── code.js         Código fuente de las clases y estado de la BD
-    ├── content.js      El guion: 64 pasos con explicación y narración
+    ├── content.js      El guion: 70 pasos con explicación y narración
+    ├── extra.js        Resto de clases del proyecto, para poder explorarlas
     └── img/            58 capturas de los apuntes
 ```

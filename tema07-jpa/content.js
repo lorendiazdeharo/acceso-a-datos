@@ -50,7 +50,7 @@ window.CAPS = {
  "app-nueva-dir": "Formulario de nueva dirección",
  "app-dir-creada": "La dirección recién creada aparece en la lista",
  "wb-cd-tras-alta": "clientesdirecciones tras el alta",
- "log-hibernate": "El log de Hibernate en STS",
+ "log-hibernate": "El log de Hibernate en el IDE",
  "app-nueva-dir2": "Nueva dirección para otro cliente",
  "app-direcciones2": "Direcciones del cliente Brielle Howard",
  "wb-cd-tras-alta2": "clientesdirecciones tras el segundo alta",
@@ -126,7 +126,7 @@ window.UNIT = [
    ========================================================= */
 { id:"c1", title:"El desfase objeto-relacional", sections:[
   { id:"s1", title:"El problema de partida", steps:[
-    { t:"Dos mundos que no encajan", view:"teoria", tree:0,
+    { t:"Dos mundos que no encajan", q:{q:"¿Por qué no basta con guardar el objeto Java tal cual en la base de datos?", a:"Porque una tabla no sabe nada de herencia, de referencias entre objetos ni de colecciones. Solo entiende filas, columnas y claves. Alguien tiene que traducir entre las dos formas de pensar: o lo haces tú a mano, o lo hace un ORM."}, view:"teoria", tree:0,
       n:"MySQL es una base de datos relacional y Java es un lenguaje orientado a objetos. En MySQL tenemos la tabla clientes con sus filas y columnas. En Java tenemos la clase Cliente punto java con sus atributos y métodos. Son estructuras que no tienen nada que ver entre ellas.",
       h:`<p>Vamos a empezar a trabajar con nuestra aplicación Spring Boot sobre una base de datos: <b>MySQL</b>.</p>
          <p>El problema es que MySQL es una base de datos <b>relacional</b> y nosotros estamos programando en Java, un lenguaje <b>orientado a objetos</b>. En MySQL tenemos la tabla <code>clientes</code> con sus filas y columnas; en Java tenemos la clase <code>Cliente.java</code> con sus propiedades y métodos.</p>
@@ -136,7 +136,7 @@ window.UNIT = [
          </div>
          <p class="warn">A esta falta de correspondencia se la conoce como <b>desfase objeto-relacional</b> (<i>object-relational impedance mismatch</i>).</p>` },
 
-    { t:"Así era Cliente.java sin JPA", img:["jdbc-manual"], file:"Cliente@0", lines:[10,11,12,13,14,15,16], view:"split", db:"clientes", tree:0,
+    { t:"Así era Cliente.java sin JPA",  img:["jdbc-manual"], file:"Cliente@0", lines:[10,11,12,13,14,15,16], view:"split", db:"clientes", tree:0,
       n:"En la unidad anterior la clase Cliente era un simple objeto Java con sus atributos. Para guardarla en la base de datos teníamos que ir leyendo atributo a atributo y escribirlos a mano en la sentencia de inserción. Y al revés para leerlos.",
       h:`<p>Fíjate en la clase de la unidad anterior y en la tabla de la derecha: cada atributo tiene que corresponderse con una columna.</p>
          <p>Sin un mapeador, el programador tiene que hacer <b>a mano</b>, mediante los <i>getters</i> y <i>setters</i>, la correspondencia entre cada atributo y cada campo — cada vez que lee o escribe un objeto.</p>` },
@@ -159,11 +159,11 @@ window.UNIT = [
 { id:"c2", title:"Comenzando con JPA", sections:[
 
   { id:"s2", title:"Configurando la aplicación", steps:[
-    { t:"Creamos el proyecto demo6", img:["deps-wizard"], view:"teoria", tree:0,
+    { t:"Creamos el proyecto demo6",  img:["deps-wizard"], view:"teoria", tree:0,
       n:"Creamos un proyecto nuevo llamado demo seis. A las dependencias que ya usábamos le añadimos Spring Data J P A, MySQL Driver y Spring Dev Tools.",
       h:`<p>En lugar de añadir las dependencias a mano, creamos un proyecto nuevo llamado <code>demo6</code> y copiamos a él las clases que ya teníamos.</p>
          <ol>
-           <li>En STS: <b>File → New → Spring Starter Project</b>.</li>
+           <li>En el IDE: <b>File → New → Spring Starter Project</b>.</li>
            <li>Añadimos las dependencias de siempre <b>más</b>:
              <ul>
                <li><b>Spring Data JPA</b> (apartado <i>SQL</i>)</li>
@@ -183,7 +183,7 @@ window.UNIT = [
          </ul>
          <p><b>Spring Data JPA</b> es el módulo de Spring que facilita el acceso a datos: puede hablar con bases relacionales vía JPA o JDBC, con NoSQL como MongoDB o Neo4J, o incluso con directorios LDAP.</p>` },
 
-    { t:"Copiamos lo que ya teníamos", img:["tree-paquetes", "tree-templates"], view:"teoria", tree:0,
+    { t:"Copiamos lo que ya teníamos",  img:["tree-paquetes", "tree-templates"], view:"teoria", tree:0,
       n:"Copiamos al proyecto nuevo todos los paquetes del proyecto anterior menos com punto example punto demo, que contiene la clase principal. También copiamos la carpeta templates y el contenido de application punto properties.",
       h:`<ol>
           <li>Copiamos <b>todos los paquetes</b> del proyecto anterior <b>menos</b> <code>com.example.demo</code>, que contiene la clase principal de la aplicación.</li>
@@ -197,25 +197,25 @@ server.port = 8888</pre></li>
   ]},
 
   { id:"s3", title:"Definiendo la base de datos", steps:[
-    { t:"Creamos el usuario usuariodemo", img:["wb-users", "wb-create-user"], file:"sqlUsuario", lines:[2,3], view:"split", db:"none", wb:"users", tree:0,
+    { t:"Creamos el usuario usuariodemo",  img:["wb-users", "wb-create-user"], file:"sqlUsuario", lines:[2,3], view:"split", db:"none", wb:"users", tree:0,
       n:"En MySQL Workbench nos conectamos como root. Creamos un usuario llamado usuariodemo con su contraseña. Los usuarios se crean en la pestaña Administration, dentro de Management, en Users and Privileges. Importante: creamos el usuario tanto para local como para remoto.",
       h:`<p>Nos conectamos con el usuario <code>root</code> y creamos un usuario <code>usuariodemo</code> desde <b>Administration → Management → Users and Privileges</b>.</p>
          <p class="warn"><b>Novedad de la revisión 2.0.5:</b> creamos el usuario <b>tanto para local como para remoto</b> — es decir, <code>'usuariodemo'@'localhost'</code> y <code>'usuariodemo'@'%'</code>.</p>
          <p>Si desde la ventana gráfica da problemas (en macOS es habitual), lanzamos las sentencias directamente en una pestaña de <i>query</i> y pulsamos el rayo para ejecutarlas.</p>
          <p class="note">La contraseña es <code>Contrasenya01%</code>, la misma que luego escribirás en <code>application.properties</code>.</p>` },
 
-    { t:"Le damos permisos", img:["wb-roles", "wb-grants"], file:"sqlUsuario", lines:[6,7,8,9,11], view:"split", db:"none", wb:"roles", tree:0,
+    { t:"Le damos permisos",  img:["wb-roles", "wb-grants"], file:"sqlUsuario", lines:[6,7,8,9,11], view:"split", db:"none", wb:"roles", tree:0,
       n:"Con el usuario seleccionado nos vamos a la pestaña Administrative Roles y marcamos el rol D B A, que selecciona automáticamente todas las opciones. Pulsamos Apply. Si los permisos no se conceden bien desde la ventana, los damos con sentencias GRANT desde la consola.",
       h:`<p>En <b>Users and Privileges → Administrative Roles</b> marcamos el rol <b>DBA</b>, que selecciona todas las opciones, y pulsamos <b>Apply</b>.</p>
          <p class="warn"><b>También nuevo en 2.0.5:</b> si no se conceden bien los permisos desde la ventana, volvemos a la consola y lanzamos las sentencias <code>GRANT</code> del editor — una para <code>@'localhost'</code> y otra para <code>@'%'</code>.</p>
          <p class="note">Este curso no trata sobre seguridad de usuarios: simplemente creamos uno y le damos todos los permisos.</p>` },
 
-    { t:"El esquema y las tablas", img:["wb-schema", "wb-default-schema", "wb-create-table", "wb-tabla-clientes", "wb-tabla-recomendaciones", "er-1a1"], file:"sqlEsquema", lines:[1,2,3,7,8,9,10,11,12,13,14,15], view:"split", db:"clientes", tree:0,
+    { t:"El esquema y las tablas",  img:["wb-schema", "wb-default-schema", "wb-create-table", "wb-tabla-clientes", "wb-tabla-recomendaciones", "er-1a1"], file:"sqlEsquema", lines:[1,2,3,7,8,9,10,11,12,13,14,15], view:"split", db:"clientes", tree:0,
       n:"Creamos un esquema llamado demospringboot y lo ponemos como esquema por defecto con Set as Default Schema. Dentro creamos la tabla clientes y la tabla recomendaciones.",
       h:`<p>Creamos el esquema <code>demospringboot</code> desde la pestaña <b>Schemas</b> y lo marcamos como esquema por defecto (<b>Set as Default Schema</b>).</p>
          <p>De todo el diagrama de la unidad anterior, para este primer ejemplo solo trabajamos con <b>clientes</b> y <b>recomendaciones</b>.</p>` },
 
-    { t:"La clave ajena y el índice único", img:["wb-fk-recomendaciones", "wb-indice-unico"], file:"sqlEsquema", lines:[17,18,19,20,21,22,23,24], view:"split", db:"recomendaciones", col:"idcliente", tree:0,
+    { t:"La clave ajena y el índice único",  img:["wb-fk-recomendaciones", "wb-indice-unico"], file:"sqlEsquema", lines:[17,18,19,20,21,22,23,24], view:"split", db:"recomendaciones", col:"idcliente", tree:0,
       n:"En la tabla recomendaciones añadimos una clave ajena hacia clientes, en la pestaña Foreign Keys. Además le creamos un índice único sobre la columna idcliente, de forma que solo pueda haber un registro por cada cliente. Así se cumple la relación uno a uno en la base de datos.",
       h:`<p>La relación 1 a 1 se construye con <b>dos piezas</b>:</p>
          <ol>
@@ -224,7 +224,7 @@ server.port = 8888</pre></li>
          </ol>
          <p class="warn">Sin el índice único tendrías una relación 1 a N: un cliente podría tener varias recomendaciones. El índice único es lo que convierte la relación en 1 a 1 <b>en la base de datos</b>.</p>` },
 
-    { t:"Cargamos los datos de ejemplo", img:["wb-abrir-script", "wb-script-clientes"], view:"split", db:"clientes", file:"sqlEsquema", lines:[], tree:0,
+    { t:"Cargamos los datos de ejemplo",  img:["wb-abrir-script", "wb-script-clientes"], view:"split", db:"clientes", file:"sqlEsquema", lines:[], tree:0,
       n:"Cargamos los datos de ejemplo de los ficheros datosClientes punto sql y datosRecomendaciones punto sql. Desde una pestaña de query, pulsamos el icono de la carpeta, abrimos el fichero y ejecutamos con el rayo.",
       h:`<p>Desde una pestaña de <i>query</i>, icono de carpeta → abrimos <code>datosClientes.sql</code> → ejecutamos con el <b>rayo</b>.</p>
          <p class="warn">Asegúrate de <b>no tener ninguna línea seleccionada</b>: si hay selección, Workbench ejecuta solo lo seleccionado.</p>
@@ -252,8 +252,8 @@ server.port = 8888</pre></li>
   ]},
 
   { id:"s5", title:"Mapeando las entidades", steps:[
-    { t:"@Entity y @Table", file:"Cliente@1", lines:[17,18,19], view:"split", db:"clientes", tree:0,
-      n:"Empezamos a mapear la clase Cliente. La anotación arroba Entity indica que esta clase Java es una entidad a persistir. La anotación arroba Table indica el nombre de la tabla en la que se va a guardar. Es opcional si el nombre de la clase coincide con el de la tabla.",
+    { t:"@Entity y @Table", q:{q:"Si la clase se llamara Clientes en vez de Cliente, ¿haría falta @Table?", a:"No. @Table solo es necesaria cuando el nombre de la clase y el de la tabla no coinciden. Aun así conviene ponerla siempre: deja escrito a qué tabla vas, y te protege si mañana alguien renombra la clase."}, file:"Cliente@1", lines:[17,18,19], view:"split", db:"clientes", tree:0,
+      n:"Empezamos a mapear la clase Cliente. La anotación @Entity indica que esta clase Java es una entidad a persistir. La anotación @Table indica el nombre de la tabla en la que se va a guardar. Es opcional si el nombre de la clase coincide con el de la tabla.",
       h:`<ul>
           <li><code>@Data</code> — es de <b>Lombok</b>, no de JPA: genera <i>getters</i>, <i>setters</i> y <code>toString()</code>.</li>
           <li><code>@Entity</code> — se aplica a la clase e indica que esta clase Java es una <b>entidad a persistir</b>.</li>
@@ -262,15 +262,15 @@ server.port = 8888</pre></li>
          <p>Pulsa una cabecera de columna en el panel de la derecha para ver con qué atributo está mapeada.</p>` },
 
     { t:"@Id y @GeneratedValue", file:"Cliente@1", lines:[22,23,24], view:"split", db:"clientes", col:"id", tree:0,
-      n:"La anotación arroba Id indica que este atributo es la clave primaria. Y arroba GeneratedValue con la estrategia IDENTITY obliga a que el campo sea autoincremental. IDENTITY sirve para MySQL; para Oracle se usaría SEQUENCE.",
+      n:"La anotación @Id indica que este atributo es la clave primaria. Y @GeneratedValue con la estrategia IDENTITY obliga a que el campo sea autoincremental. IDENTITY sirve para MySQL; para Oracle se usaría SEQUENCE.",
       h:`<ul>
           <li><code>@Id</code> — este atributo es la <b>clave primaria</b>.</li>
           <li><code>@GeneratedValue(strategy=GenerationType.IDENTITY)</code> — el campo es <b>autoincremental</b>.</li>
          </ul>
          <p>Hay varias estrategias; destacamos dos: <b>IDENTITY</b> para MySQL y <b>SEQUENCE</b> para Oracle.</p>` },
 
-    { t:"@Column: cuándo hace falta", file:"Cliente@1", lines:[34,35], view:"split", db:"clientes", col:"claveseguridad", tree:0,
-      n:"La anotación arroba Column indica el nombre de la columna de la base de datos. Es opcional si el nombre del atributo Java coincide con el de la columna, como pasa con apellidos. Pero fíjate en clave seguridad: en Java es clave Seguridad con ese en mayúscula, y en la base de datos es todo en minúsculas. Aquí la anotación es imprescindible.",
+    { t:"@Column: cuándo hace falta", q:{q:"¿Qué buscaría Hibernate si quitaras la @Column de claveSeguridad?", a:"Una columna llamada clave_seguridad: por defecto convierte el camelCase a snake_case. Como en la base de datos la columna es claveseguridad, sin guion, no la encontraría y la aplicación fallaría al arrancar."}, file:"Cliente@1", lines:[34,35], view:"split", db:"clientes", col:"claveseguridad", tree:0,
+      n:"La anotación @Column indica el nombre de la columna de la base de datos. Es opcional si el nombre del atributo Java coincide con el de la columna, como pasa con apellidos. Pero fíjate en clave seguridad: en Java es clave Seguridad con ese en mayúscula, y en la base de datos es todo en minúsculas. Aquí la anotación es imprescindible.",
       h:`<p><code>@Column(name="…")</code> indica el nombre de la columna. <b>Es opcional</b> si el nombre del atributo Java coincide con el de la columna.</p>
          <div class="cols">
            <div class="box ok"><h4>No hace falta</h4><p><code>apellidos</code> y <code>email</code>: el atributo se llama igual que la columna.</p></div>
@@ -279,7 +279,7 @@ server.port = 8888</pre></li>
          <p class="note">Si la pones siempre, aunque coincidan, no pasa nada — y el código queda más explícito.</p>` },
 
     { t:"La entidad Recomendacion", file:"Recomendacion@1", lines:[27,28,29,30], view:"split", db:"recomendaciones", col:"idcliente", tree:1,
-      n:"Mapeamos también la entidad Recomendacion. Aquí aparece la anotación arroba JoinColumn, que señala la columna que es clave ajena: idcliente. De momento solo la ponemos; las relaciones las explicaremos en el capítulo siguiente.",
+      n:"Mapeamos también la entidad Recomendacion. Aquí aparece la anotación @JoinColumn, que señala la columna que es clave ajena: idcliente. De momento solo la ponemos; las relaciones las explicaremos en el capítulo siguiente.",
       h:`<p>Mismo esquema: <code>@Entity</code>, <code>@Table</code>, <code>@Id</code>, <code>@GeneratedValue</code>.</p>
          <p>La novedad es el atributo <code>cliente</code>, que representa la relación. Lleva <code>@JoinColumn(name="idcliente")</code>, que señala <b>la columna que es clave ajena</b> en esta tabla.</p>
          <p class="note">De momento solo lo ponemos para tenerlo. En el capítulo siguiente explicamos a fondo las relaciones.</p>` }
@@ -291,7 +291,7 @@ server.port = 8888</pre></li>
       h:`<p>Hasta ahora el origen de datos era un <code>ArrayList</code> estático. Teníamos esta interfaz y una clase <code>ClienteRepositoryImpl.java</code> que la implementaba.</p>
          <p>Ahora el origen tiene que ser la base de datos.</p>` },
 
-    { t:"JpaRepository lo hace por nosotros", file:"ClienteRepository@1", lines:[9,10,11], view:"code", tree:1,
+    { t:"JpaRepository lo hace por nosotros", q:{q:"¿Dónde está el código de findAll(), save() o deleteById()?", a:"En ninguna clase tuya. Spring Data genera la implementación en tiempo de ejecución a partir de la interfaz. Por eso puedes borrar ClienteRepositoryImpl: ya no tiene nada que implementar."}, file:"ClienteRepository@1", lines:[9,10,11], view:"code", tree:1,
       n:"Spring Data tiene su propia interfaz, JpaRepository, que ya trae todas esas operaciones implementadas. Así que nos ahorramos la clase de implementación. Hay que indicarle la entidad y el tipo de su clave primaria.",
       h:`<p>Spring Data trae <code>JpaRepository</code> con todas esas operaciones <b>ya implementadas</b>. Solo hay que decirle la <b>entidad</b> y el <b>tipo de su clave primaria</b>: <code>JpaRepository&lt;Cliente, Long&gt;</code>.</p>
          <ul>
@@ -302,7 +302,7 @@ server.port = 8888</pre></li>
          <p class="note">Convención de nombres: nombre de la entidad + sufijo <b>Repository</b>.</p>` },
 
     { t:"Las opciones de @Transactional", view:"teoria", tree:1,
-      n:"Por defecto, arroba Transactional trabaja con propagación required: si existe transacción la aprovecha, y si no la crea.",
+      n:"Por defecto, @Transactional trabaja con propagación required: si existe transacción la aprovecha, y si no la crea.",
       h:`<p>Según esté a nivel de clase o de método, <code>@Transactional</code> indica que se trabajará con transacciones. Por defecto usa <code>PROPAGATION_REQUIRED</code>.</p>
          <table class="tbl">
            <tr><th>Opción</th><th>Comportamiento</th></tr>
@@ -318,7 +318,7 @@ server.port = 8888</pre></li>
       n:"Si tenemos repositorio para la entidad Cliente, también tenemos que definirlo para la entidad Recomendacion, siguiendo los mismos pasos.",
       h:`<p>Mismos pasos, cambiando la entidad y el tipo de la clave: <code>JpaRepository&lt;Recomendacion, Long&gt;</code>.</p>` },
 
-    { t:"El error en ClienteServiceImpl: Optional", img:["sts-errores"], file:"ClienteServiceImpl@1", lines:[40,41,42,43,44,45,46], view:"split", db:"clientes", tree:1,
+    { t:"El error en ClienteServiceImpl: Optional",  img:["sts-errores"], file:"ClienteServiceImpl@1", lines:[40,41,42,43,44,45,46], view:"split", db:"clientes", tree:1,
       log:["err|ClienteServiceImpl.java: Type mismatch: cannot convert from Optional<Cliente> to Cliente",
            "err|The method findById(Long) in the type CrudRepository<Cliente,Long> is not applicable for the arguments (Cliente)"],
       n:"Al cambiar el repositorio aparecen errores en ClienteServiceImpl. El método findById ya no devuelve un Cliente, sino un Optional de Cliente. Y ya no recibe un Cliente como parámetro, sino un Long, que es el id.",
@@ -342,17 +342,17 @@ server.port = 8888</pre></li>
   ]},
 
   { id:"s7", title:"Probando la aplicación", steps:[
-    { t:"Arrancamos y vemos el SQL", view:"split", db:"clientes", file:"props", lines:[18], tree:1, panel:"console",
+    { t:"Arrancamos y vemos el SQL", run:true, view:"split", db:"clientes", file:"props", lines:[18], tree:1, panel:"console",
       log:["inf|HikariPool-1 - Starting...","inf|HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@3f1a2b",
            "inf|HikariPool-1 - Start completed.","inf|HHH000204: Processing PersistenceUnitInfo [name: default]",
            "inf|Hibernate ORM core version 6.5.2.Final","",
            "sql|Hibernate: select c1_0.id,c1_0.apellidos,c1_0.claveseguridad,c1_0.email,c1_0.nif,c1_0.nombre from clientes c1_0",
            "inf|Tomcat started on port 8888 (http)","inf|Started Demo6Application in 2.841 seconds"],
-      n:"Arrancamos la aplicación y visualizamos los clientes que tenemos en la base de datos. En la consola de S T S aparece la sentencia que ha generado Hibernate. Fíjate en que esa consulta no la hemos escrito nosotros: la ha deducido leyendo las anotaciones.",
+      n:"Arrancamos la aplicación y visualizamos los clientes que tenemos en la base de datos. En la consola del IDE aparece la sentencia que ha generado Hibernate. Fíjate en que esa consulta no la hemos escrito nosotros: la ha deducido leyendo las anotaciones.",
       h:`<p>Botón derecho sobre el proyecto → <b>Run As → Spring Boot App</b>, y abrimos <code>http://localhost:8888/clientes</code>.</p>
-         <p>En la <b>consola de STS</b> aparece el <code>SELECT</code> que ha generado Hibernate. Nosotros no lo hemos escrito: lo ha deducido de <code>@Table</code> y <code>@Column</code>.</p>` },
+         <p>En la <b>consola del IDE</b> aparece el <code>SELECT</code> que ha generado Hibernate. Nosotros no lo hemos escrito: lo ha deducido de <code>@Table</code> y <code>@Column</code>.</p>` },
 
-    { t:"Alta, consulta y baja", img:["app-lista", "app-ver", "app-nuevo", "app-tras-crear", "app-tras-borrar"], view:"browser", tree:1, file:"clienteform", lines:[],
+    { t:"Alta, consulta y baja",  app:["app-lista", "app-ver", "app-nuevo", "app-tras-crear", "app-tras-borrar"], run:true, view:"browser", tree:1, file:"clienteform", lines:[],
       n:"Probamos la aplicación completa: listamos clientes, consultamos el cliente con id tres, creamos un cliente nuevo, volvemos a la lista y eliminamos un cliente.",
       h:`<p>Recorrido de prueba de los apuntes:</p>
          <ol>
@@ -372,7 +372,7 @@ server.port = 8888</pre></li>
 { id:"c3", title:"Mapeando relaciones (1 de 2)", sections:[
 
   { id:"s8", title:"Introducción", steps:[
-    { t:"Las tres relaciones", img:["er-completo"], view:"teoria", tree:1,
+    { t:"Las tres relaciones",  img:["er-completo"], view:"teoria", tree:1,
       n:"Ahora toca construir la base de datos completa. Vamos a trabajar con tres tipos de relaciones: uno a uno, uno a muchos, y muchos a muchos.",
       h:`<p>Vamos a construir el diagrama completo de la unidad anterior. Trabajaremos con:</p>
          <div class="cols3">
@@ -383,7 +383,7 @@ server.port = 8888</pre></li>
   ]},
 
   { id:"s9", title:"Relaciones 1 a 1", steps:[
-    { t:"El lado inverso: Cliente", img:["er-1a1"], file:"Cliente@1", lines:[39,40,41], view:"split", db:"recomendaciones", tree:1,
+    { t:"El lado inverso: Cliente",  img:["er-1a1"], file:"Cliente@1", lines:[39,40,41], view:"split", db:"recomendaciones", tree:1,
       n:"La relación uno a uno se da entre clientes y recomendaciones, mediante la clave ajena idcliente. La clase Cliente conoce a Recomendacion y viceversa: es una relación bidireccional, así podemos navegar de una entidad a otra.",
       h:`<p>Relación <b>bidireccional</b>: cada clase conoce a la otra. En <code>Cliente</code> ponemos <code>@OneToOne</code> con estos parámetros:</p>
          <dl>
@@ -394,19 +394,39 @@ server.port = 8888</pre></li>
          </dl>
          <p class="note"><code>@ToString.Exclude</code> evita que el <code>toString()</code> de Lombok entre en un bucle infinito entre las dos clases.</p>` },
 
-    { t:"El lado propietario: Recomendacion", file:"Recomendacion@1", lines:[27,28,29,30], view:"split", db:"recomendaciones", col:"idcliente", tree:1,
-      n:"En una relación bidireccional ponemos arroba OneToOne en las dos entidades, pero solo una es la propietaria de la relación. Muy a menudo la propietaria es la entidad secundaria, que aquí es Recomendacion. El propietario es el que lleva la anotación arroba JoinColumn, y el lado inverso es el que lleva mappedBy.",
+    { t:"El lado propietario: Recomendacion", q:{q:"¿Cómo sé cuál de las dos entidades es la propietaria?", a:"Mira la base de datos, no el código: la propietaria es la que tiene la clave ajena en su tabla. Aquí idcliente está en recomendaciones, así que la propietaria es Recomendacion. Esa lleva @JoinColumn; la otra lleva mappedBy."}, file:"Recomendacion@1", lines:[27,28,29,30], view:"split", db:"recomendaciones", col:"idcliente", tree:1,
+      n:"En una relación bidireccional ponemos @OneToOne en las dos entidades, pero solo una es la propietaria de la relación. Muy a menudo la propietaria es la entidad secundaria, que aquí es Recomendacion. El propietario es el que lleva la anotación @JoinColumn, y el lado inverso es el que lleva mappedBy.",
       h:`<p class="warn"><b>La regla de oro:</b> el <b>propietario</b> de la relación lleva <code>@JoinColumn</code> (es el que tiene la clave ajena en su tabla). El <b>lado inverso</b> lleva <code>mappedBy</code>.</p>
          <p>Aquí la propietaria es <code>Recomendacion</code>, porque <code>idcliente</code> está en la tabla <code>recomendaciones</code>.</p>
          <dl>
            <dt>fetch = EAGER</dt><dd>En este lado sí cargamos de inmediato.</dd>
            <dt>optional = false</dt><dd>La relación no puede ser nula. Así Hibernate no tiene que comprobar su existencia y la relación <i>puede</i> obtenerse de forma Lazy. <b>Solo funciona en el extremo que tiene la clave ajena</b>, es decir, donde no hay <code>mappedBy</code>.</dd>
          </dl>
-         <p>A partir de aquí implementaremos <code>equals()</code> y <code>hashCode()</code> en todas las entidades, y pondremos <code>@ToString.Exclude</code> en los atributos de relación.</p>` }
+         <p>A partir de aquí implementaremos <code>equals()</code> y <code>hashCode()</code> en todas las entidades, y pondremos <code>@ToString.Exclude</code> en los atributos de relación.</p>` },
+
+    { t:"@ToString.Exclude y el bucle infinito", file:"Cliente@1", lines:[39,40,41,42], view:"split", db:"recomendaciones", tree:1,
+      q:{q:"Si Cliente imprime su Recomendacion y Recomendacion imprime su Cliente, ¿qué pasa?",
+         a:"Que cada uno llama al toString() del otro sin parar. La recursión no termina nunca y la aplicación muere con un StackOverflowError en cuanto haces un log o un System.out del objeto."},
+      n:"Fíjate en la anotación @ToString.Exclude que acompaña a las dos relaciones. Lombok genera un método toString que imprime todos los atributos de la clase. Si Cliente imprime su Recomendacion, y Recomendacion a su vez imprime su Cliente, cada uno llama al otro sin parar: la aplicación muere con un desbordamiento de pila. Esta anotación rompe el ciclo dejando el atributo fuera del toString.",
+      h:`<p><code>@Data</code>, de Lombok, genera un <code>toString()</code> que imprime <b>todos</b> los atributos de la clase. En una relación bidireccional eso es una trampa:</p>
+         <pre class="mini">cliente.toString()
+  -> imprime recomendacion
+       -> recomendacion.toString()
+            -> imprime cliente
+                 -> cliente.toString()  ... y así sin fin</pre>
+         <p class="warn">El resultado es un <code>StackOverflowError</code> la primera vez que registras el objeto en el log. No falla al compilar ni al arrancar: falla en ejecución, cuando menos lo esperas.</p>
+         <p><code>@ToString.Exclude</code> deja ese atributo fuera del <code>toString()</code> generado y corta el ciclo. Por eso lo verás en <b>todos</b> los atributos de relación del resto de la unidad.</p>
+         <p class="note">El mismo razonamiento se aplica a los DTO. Cuando más adelante conviertas entidades a DTO verás que tampoco se mapea la colección entera del otro lado, por la misma razón: una conversión que se llama a sí misma indefinidamente.</p>` },
+
+    { t:"Probamos la relación 1 a 1", view:"browser", run:true, tree:1, app:["app-ver"], run:true,
+      n:"Toca comprobar que funciona. Arrancamos la aplicación, abrimos la lista de clientes y entramos en uno. Fíjate en que el formulario muestra las observaciones de su recomendación sin que hayamos escrito ni una consulta: Hibernate ha seguido la relación por nosotros.",
+      h:`<p>Arrancamos la aplicación y entramos a ver un cliente. El campo <b>Recomendación</b> aparece relleno.</p>
+         <p>Es la primera prueba de que el mapeo funciona: nosotros solo hemos pedido el <code>Cliente</code> y el ORM ha traído su <code>Recomendacion</code> siguiendo la clave ajena.</p>
+         <p class="note">Si en lugar de las observaciones ves un campo vacío, repasa dos cosas: que el <code>mappedBy</code> de <code>Cliente</code> apunte exactamente al nombre del atributo <code>cliente</code> de <code>Recomendacion</code>, y que la fila exista en la tabla <code>recomendaciones</code>.</p>` }
   ]},
 
   { id:"s10", title:"¿Lazy o Eager?", steps:[
-    { t:"Para qué sirve Lazy", view:"teoria", tree:1,
+    { t:"Para qué sirve Lazy", q:{q:"Si LAZY ahorra trabajo, ¿por qué no ponerlo todo en LAZY?", a:"Porque entonces cada acceso dispara una consulta nueva. Recorrer cien clientes y pedir las cuentas de cada uno son ciento una consultas en lugar de una: es el problema del N+1. Lo caro deja de ser cargar de más y pasa a ser ir y volver a la base de datos."}, view:"teoria", tree:1,
       n:"Lazy fetch tiene un cometido concreto. El coste de crear objetos puede ser inmenso si todas las relaciones dentro de una entidad se iniciaran en cascada desde el momento de crear la entidad contenedora. También es muy útil cuando la relación es con objetos de gran tamaño, como blobs y clobs.",
       h:`<p>El coste de crear objetos puede ser <b>inmenso</b> si todas las relaciones dentro de una entidad (relaciones que a su vez contienen sus propias relaciones, y así indefinidamente) se inicializaran en cascada desde el momento de crear la entidad contenedora.</p>
          <p>Lazy es especialmente útil con objetos de gran tamaño (<b>BLOB</b>s y <b>CLOB</b>s): se definen como Lazy y, si hacen falta, se acceden mediante lógica adicional.</p>
@@ -427,7 +447,7 @@ server.port = 8888</pre></li>
   ]},
 
   { id:"s11", title:"Relaciones 1 a N", steps:[
-    { t:"La tabla cuentas", img:["wb-tabla-cuentas", "wb-fk-cuentas", "wb-datos-cuentas"], file:"sqlCuentas", lines:[1,2,3,4,5,6,7,8,9,10,11,12], view:"split", db:"cuentas", col:"idcliente", tree:1,
+    { t:"La tabla cuentas",  img:["wb-tabla-cuentas", "wb-fk-cuentas", "wb-datos-cuentas"], file:"sqlCuentas", lines:[1,2,3,4,5,6,7,8,9,10,11,12], view:"split", db:"cuentas", col:"idcliente", tree:1,
       n:"Nos centramos en la relación entre Cliente y Cuenta. Lo primero es crear la estructura en la base de datos: abrimos Workbench, nos conectamos como usuariodemo y creamos la tabla cuentas, con su clave ajena hacia clientes sobre la columna idcliente. Después la poblamos con el fichero datosCuentas punto sql.",
       h:`<ol>
           <li>Abrimos MySQL Workbench y nos conectamos con <b>usuariodemo</b>.</li>
@@ -448,12 +468,12 @@ server.port = 8888</pre></li>
          <p class="warn">Si quitáramos una de las dos anotaciones, se convertiría en una relación unidireccional. En este tipo de casos tiene mucho más sentido la bidireccional.</p>` },
 
     { t:"La entidad Cuenta", file:"Cuenta@1", lines:[13,14,15,18,19,20,26,27,29,30], view:"split", db:"cuentas", tree:2,
-      n:"Creamos la clase Cuenta punto java en el paquete entity y definimos la entidad. De momento sin la relación. Fíjate otra vez en numerocuenta y saldoactual: nombres distintos en Java y en la base de datos, así que llevan arroba Column.",
+      n:"Creamos la clase Cuenta punto java en el paquete entity y definimos la entidad. De momento sin la relación. Fíjate otra vez en numerocuenta y saldoactual: nombres distintos en Java y en la base de datos, así que llevan @Column.",
       h:`<p>Creamos <code>Cuenta.java</code> en <code>com.example.demo.repository.entity</code>.</p>
          <p>De momento sin la relación. Los atributos <code>banco</code>, <code>sucursal</code> y <code>dc</code> no necesitan <code>@Column</code>; <code>numeroCuenta</code> y <code>saldoActual</code> sí, porque en la base de datos son <code>numerocuenta</code> y <code>saldoactual</code>.</p>` },
 
-    { t:"@OneToMany en Cliente", file:"Cliente@2", lines:[47,48,49], view:"split", db:"cuentas", col:"idcliente", tree:2,
-      n:"Ahora nos vamos a Cliente y definimos la colección de cuentas con la anotación arroba OneToMany. Los parámetros: fetch en lazy, cascade all, y mappedBy igual a cliente, que es el nombre del atributo en la clase hija.",
+    { t:"@OneToMany en Cliente", q:{q:"¿Qué pasa si olvidas inicializar la lista en el constructor?", a:"Que listaCuentas vale null, y la primera vez que hagas getListaCuentas().add(...) te saltará un NullPointerException. Por eso el constructor crea la colección vacía."}, file:"Cliente@2", lines:[47,48,49], view:"split", db:"cuentas", col:"idcliente", tree:2,
+      n:"Ahora nos vamos a Cliente y definimos la colección de cuentas con la anotación @OneToMany. Los parámetros: fetch en lazy, cascade all, y mappedBy igual a cliente, que es el nombre del atributo en la clase hija.",
       h:`<p>En <code>Cliente</code> declaramos <code>private List&lt;Cuenta&gt; listaCuentas;</code> con <code>@OneToMany</code>:</p>
          <dl>
            <dt>fetch = LAZY</dt><dd>No cargamos las cuentas hasta que se accedan.</dd>
@@ -463,7 +483,7 @@ server.port = 8888</pre></li>
          <p class="warn">Importante: modificamos el <b>constructor</b> para inicializar la lista con <code>new ArrayList&lt;Cuenta&gt;()</code>. Si no, tendrás un <code>NullPointerException</code> la primera vez que añadas una cuenta.</p>` },
 
     { t:"@ManyToOne en Cuenta", file:"Cuenta@2", lines:[36,37,38,39], view:"split", db:"cuentas", col:"idcliente", tree:2,
-      n:"Y en la clase Cuenta definimos la relación de muchos a uno con arroba ManyToOne y arroba JoinColumn, indicando la columna idcliente. Como siempre, el lado que lleva la clave ajena es el propietario de la relación.",
+      n:"Y en la clase Cuenta definimos la relación de muchos a uno con @ManyToOne y @JoinColumn, indicando la columna idcliente. Como siempre, el lado que lleva la clave ajena es el propietario de la relación.",
       h:`<p><code>Cuenta</code> es el <b>lado propietario</b>: su tabla tiene la clave ajena <code>idcliente</code>, así que lleva <code>@JoinColumn</code>.</p>
          <p>Observa la simetría con la relación 1 a 1: el propietario siempre lleva <code>@JoinColumn</code>, el lado inverso siempre lleva <code>mappedBy</code>.</p>` },
 
@@ -478,27 +498,34 @@ server.port = 8888</pre></li>
          </ol>` },
 
     { t:"El repositorio con @Query nativa", file:"CuentaRepository@1", lines:[13,14,15,17,18], view:"split", db:"cuentas", tree:2,
-      n:"En el repositorio de cuentas definimos un método propio con la anotación arroba Query. De momento usamos una consulta S Q L nativa sobre la tabla cuentas, filtrando por idcliente. El parámetro se indica con interrogación uno.",
+      n:"En el repositorio de cuentas definimos un método propio con la anotación @Query. De momento usamos una consulta S Q L nativa sobre la tabla cuentas, filtrando por idcliente. El parámetro se indica con interrogación uno.",
       h:`<p>Definimos un método propio con <code>@Query</code> y <code>nativeQuery = true</code> (SQL de MySQL puro):</p>
          <pre class="mini">@Query(value = "SELECT * FROM cuentas WHERE idcliente = ?1", nativeQuery = true)
 public List&lt;Cuenta&gt; findAllByCliente(Long idCliente);</pre>
          <p><code>?1</code> es el primer parámetro del método.</p>` },
 
     { t:"Parámetros con nombre", file:"CuentaRepository@2", lines:[23,24], view:"code", tree:2,
-      n:"También se puede definir con parámetros con nombre, usando dos puntos i d c en la consulta y la anotación arroba Param en el argumento. Es más legible cuando hay varios parámetros.",
+      n:"También se puede definir con parámetros con nombre, usando dos puntos i d c en la consulta y la anotación @Param en el argumento. Es más legible cuando hay varios parámetros.",
       h:`<p>Misma consulta, con <b>parámetro con nombre</b>:</p>
          <pre class="mini">@Query(value = "SELECT * FROM cuentas WHERE idcliente = :idc", nativeQuery = true)
 public List&lt;Cuenta&gt; findAllByCliente(@Param("idc") Long idCliente);</pre>
          <p>Más legible en cuanto hay más de un parámetro.</p>` },
 
-    { t:"La vista cuentas.html", img:["app-clientes-cuentas", "app-cuentas"], file:"cuentasHtml", lines:[13,14,15,16,17,18,19,20], view:"browser", tree:2,
+    { t:"La vista cuentas.html",  app:["app-clientes-cuentas", "app-cuentas"], run:true, file:"cuentasHtml", lines:[13,14,15,16,17,18,19,20], view:"browser", tree:2,
       n:"Y la vista recorre la lista de cuentas con th each, mostrando los datos de cada una. Ejecutamos el programa y vemos el resultado.",
       h:`<p>La vista recorre <code>listaCuentasDTO</code> con <code>th:each</code> y pinta una fila por cuenta.</p>
-         <p>Ya solo queda ejecutar el programa: entramos en un cliente y pulsamos en sus cuentas.</p>` }
+         <p>Ya solo queda ejecutar el programa: entramos en un cliente y pulsamos en sus cuentas.</p>` },
+
+    { t:"Probamos la relación 1 a N", view:"browser", run:true, tree:2, app:["app-clientes-cuentas","app-cuentas"], run:true,
+      q:{q:"Un cliente tiene varias cuentas. ¿Dónde está la clave ajena, en clientes o en cuentas?",
+         a:"En cuentas. La clave ajena vive siempre en el lado N: cada fila de cuentas apunta a un cliente. Si estuviera en clientes solo podrías guardar una cuenta por cliente."},
+      n:"Ejecutamos. En la lista de clientes aparece un enlace nuevo a sus cuentas, y al pulsarlo vemos todas las cuentas de ese cliente. Un cliente, varias cuentas: la relación uno a muchos ya está funcionando de extremo a extremo.",
+      h:`<p>Dos pantallas: la lista de clientes con el enlace a <b>Cuentas</b>, y el listado de cuentas de un cliente concreto.</p>
+         <p>Es el recorrido completo: el controlador recibe el <code>id</code>, el servicio pide las cuentas al repositorio, el repositorio ejecuta la consulta y la vista las pinta.</p>` }
   ]},
 
   { id:"s12", title:"Eliminando elementos hijos", steps:[
-    { t:"Dos formas de borrar", view:"teoria", tree:2,
+    { t:"Dos formas de borrar", q:{q:"Si borro la cuenta por su id sin tocar el cliente, ¿queda algo mal?", a:"En la base de datos, no: la fila desaparece. En memoria sí, porque el objeto Cliente que tengas cargado seguirá teniendo esa cuenta en su lista hasta que lo recargues. Por eso el método 2 desvincula los dos lados."}, view:"teoria", tree:2,
       n:"Para borrar una cuenta de un cliente hay dos caminos. El primero, más sencillo: borramos la cuenta directamente por su id, sin recuperar el cliente. El segundo: recuperamos el cliente y la cuenta, desvinculamos la cuenta del cliente, borramos la cuenta y salvamos los cambios del cliente.",
       h:`<p>Vamos a implementar los dos casos, aunque solo se puede usar uno a la vez. Por defecto usaremos el primero, que es más sencillo.</p>
          <div class="cols">
@@ -516,13 +543,13 @@ public List&lt;Cuenta&gt; findAllByCliente(@Param("idc") Long idCliente);</pre>
   ]},
 
   { id:"s13", title:"N a N sin mapear la entidad del medio", steps:[
-    { t:"Por qué hace falta una tabla intermedia", img:["nn-fk", "nn-cruce", "nn-union"], view:"teoria", tree:2,
+    { t:"Por qué hace falta una tabla intermedia",  img:["nn-fk", "nn-cruce", "nn-union"], view:"teoria", tree:2,
       n:"En las relaciones muchos a muchos, muchos registros de la entidad A están relacionados con muchos registros de la entidad B. Esto no se puede conseguir con una simple clave ajena en una de las dos tablas. Por eso se utiliza una tercera tabla, conocida como tabla de join, de enlace o de unión.",
       h:`<p>Normalmente los registros se relacionan con una clave ajena de una tabla hacia el identificador de otra. Pero en N a N, el registro 1 de A puede relacionarse con los registros 1, 3 y 5 de B <i>y además</i> el registro 3 de B puede estar relacionado con los registros 1, 2 y 4 de A.</p>
          <p class="warn">Esto <b>no</b> se logra con claves ajenas en las tablas de A y B. Se necesita una tercera tabla — <b>tabla de join</b>, de enlace o de unión — que solo guarda los identificadores de ambas tablas como claves ajenas.</p>
          <p>Afortunadamente, con Hibernate no tenemos que preocuparnos de esa tabla: el propio framework se encarga. Solo hay que hacer bien los mapeos.</p>` },
 
-    { t:"Las tablas direcciones y clientesdirecciones", img:["wb-tabla-direcciones", "wb-tabla-cd", "wb-fk-cd", "wb-fk-cd2", "wb-datos-direcciones", "wb-datos-cd"], file:"sqlDirecciones", lines:[1,2,3,4,5,6,7,9,10,11,12,13,14,15,16,17,18], view:"split", db:"clientesdirecciones", tree:2,
+    { t:"Las tablas direcciones y clientesdirecciones",  img:["wb-tabla-direcciones", "wb-tabla-cd", "wb-fk-cd", "wb-fk-cd2", "wb-datos-direcciones", "wb-datos-cd"], file:"sqlDirecciones", lines:[1,2,3,4,5,6,7,9,10,11,12,13,14,15,16,17,18], view:"split", db:"clientesdirecciones", tree:2,
       n:"Creamos la tabla direcciones y la tabla clientesdirecciones, que es la que representa la relación N a N. Creamos las claves ajenas respecto a clientes y a direcciones, y poblamos las dos tablas con sus ficheros de datos.",
       h:`<ol>
            <li>Creamos <code>direcciones</code>.</li>
@@ -532,14 +559,15 @@ public List&lt;Cuenta&gt; findAllByCliente(@Param("idc") Long idCliente);</pre>
          </ol>` },
 
     { t:"Dos soluciones posibles", view:"teoria", tree:2,
-      n:"Existen dos formas de resolver esto. La primera: convertir la relación muchos a muchos en dos relaciones uno a muchos, mapeando la entidad del medio. Esta es la solución correcta cuando la tabla intermedia tiene algún atributo más, aparte del id y las claves ajenas. La segunda: usar la anotación arroba ManyToMany, válida cuando no hay columnas extra. Empezamos por esta.",
+      n:"Existen dos formas de resolver esto. La opción A: convertir la relación muchos a muchos en dos relaciones uno a muchos, mapeando la entidad del medio. Es la solución obligatoria cuando la tabla intermedia tiene algún atributo más. La opción B: usar la anotación @ManyToMany, válida solo cuando no hay columnas extra. Empezamos por la B, que es la más corta, y después veremos la A.",
       h:`<div class="cols">
-          <div class="box"><h4>A · @ManyToMany</h4><p>Sin mapear la entidad del medio. Solo vale si la tabla intermedia <b>no</b> tiene columnas extra.</p><p class="s">Lo vemos en este apartado.</p></div>
-          <div class="box"><h4>B · Dos relaciones 1 a N</h4><p>Mapeando la entidad del medio. <b>Obligatorio</b> si la tabla intermedia tiene algún atributo más.</p><p class="s">Lo vemos en los dos apartados siguientes.</p></div>
-         </div>` },
+          <div class="box"><h4>A · Dos relaciones 1 a N</h4><p>Mapeando la entidad del medio. <b>Obligatorio</b> si la tabla intermedia tiene algún atributo más, aparte del id y las claves ajenas.</p><p class="s">Lo vemos en el apartado siguiente.</p></div>
+          <div class="box ok"><h4>B · @ManyToMany</h4><p>Sin mapear la entidad del medio. Solo vale si la tabla intermedia <b>no</b> tiene columnas extra.</p><p class="s">Empezamos por esta, que es la más corta.</p></div>
+         </div>
+         <p class="note">Las dos resuelven el mismo problema. La diferencia está en si la tabla del medio guarda algo más que las dos claves ajenas: en cuanto guarda un dato propio (una fecha, una cantidad, un estado), la opción A deja de ser opcional.</p>` },
 
-    { t:"@ManyToMany y @JoinTable", img:["app-clientes-dir", "app-direcciones", "app-nueva-dir", "app-dir-creada"], file:"Cliente@3", lines:[54,55,56,57,58,59,60,61,62,63,64], view:"split", db:"clientesdirecciones", tree:3,
-      n:"En Cliente ponemos arroba ManyToMany sobre el atributo lista direcciones, que es de tipo List. Va acompañado de la anotación arroba JoinTable, que define la estructura de la tabla intermedia.",
+    { t:"@ManyToMany y @JoinTable",  app:["app-clientes-dir", "app-direcciones", "app-nueva-dir", "app-dir-creada"], run:true, file:"Cliente@3", lines:[54,55,56,57,58,59,60,61,62,63,64], view:"split", db:"clientesdirecciones", tree:3,
+      n:"En Cliente ponemos @ManyToMany sobre el atributo lista direcciones, que es de tipo List. Va acompañado de la anotación @JoinTable, que define la estructura de la tabla intermedia.",
       h:`<p><code>@JoinTable</code> describe la tabla intermedia:</p>
          <dl>
            <dt>name</dt><dd>Nombre de la tabla de relación: <code>clientesdirecciones</code>.</dd>
@@ -549,7 +577,7 @@ public List&lt;Cuenta&gt; findAllByCliente(@Param("idc") Long idCliente);</pre>
          <p class="note">Si alguna de las clases tuviera clave compuesta, habría que especificar aquí todas las columnas de la clave.</p>` },
 
     { t:"El lado inverso: Direccion", file:"Direccion@1", lines:[30,31,32,34,35,36,37], view:"split", db:"direcciones", tree:3,
-      n:"Creamos la entidad Direccion. También lleva arroba ManyToMany sobre el atributo lista clientes, pero en este caso solo con cascade y con mappedBy, indicando que la relación está definida en el atributo lista direcciones de la clase Cliente.",
+      n:"Creamos la entidad Direccion. También lleva @ManyToMany sobre el atributo lista clientes, pero en este caso solo con cascade y con mappedBy, indicando que la relación está definida en el atributo lista direcciones de la clase Cliente.",
       h:`<p>En <code>Direccion</code> solo hace falta <code>@ManyToMany</code> con <code>cascade</code> y <code>mappedBy = "listaDirecciones"</code>: la relación ya está definida al otro lado.</p>
          <p class="warn">Fíjate de nuevo en el constructor: inicializa <code>listaClientes</code> con <code>new ArrayList&lt;Cliente&gt;()</code>.</p>` },
 
@@ -558,13 +586,20 @@ public List&lt;Cuenta&gt; findAllByCliente(@Param("idc") Long idCliente);</pre>
       h:`<p class="warn"><b>Referencias circulares.</b> Si al convertir una <code>Direccion</code> a DTO mapeáramos todos sus clientes, al mapear cada cliente volveríamos a mapear sus direcciones… y así indefinidamente, hasta un <code>StackOverflowError</code>.</p>
          <p>La solución de los apuntes: <code>convertToDTO</code> recibe también el <code>ClienteDTO</code> y añade <b>solo ese</b> a la lista.</p>` },
 
-    { t:"Qué hace Hibernate por dentro", img:["wb-cd-tras-alta", "log-hibernate"], view:"split", db:"clientesdirecciones", file:"Cliente@3", lines:[54,55,56], tree:3, panel:"console",
+    { t:"Qué hace Hibernate por dentro",  img:["wb-cd-tras-alta", "log-hibernate"], view:"split", db:"clientesdirecciones", file:"Cliente@3", lines:[54,55,56], tree:3, panel:"console",
       log:["sql|Hibernate: select c1_0.id,c1_0.apellidos,c1_0.claveseguridad,c1_0.email,c1_0.nif,c1_0.nombre from clientes c1_0 where c1_0.id=?",
            "sql|Hibernate: select ld1_0.idcliente,ld1_1.id,ld1_1.cp,ld1_1.descripcion,ld1_1.pais from clientesdirecciones ld1_0 join direcciones ld1_1 on ld1_1.id=ld1_0.iddireccion where ld1_0.idcliente=?",
            "","inf|El JOIN con la tabla intermedia lo ha generado Hibernate a partir de @JoinTable."],
-      n:"Si seleccionamos el cliente con id cuatro, que es Hunter Frederick, y comprobamos el log de Hibernate en S T S, podemos ver que hace un select del cliente y después un join con la tabla intermedia para traer sus direcciones. Ese join lo ha generado a partir de la anotación arroba JoinTable.",
-      h:`<p>Seleccionamos el cliente con id 4, <b>Hunter Frederick</b>, y miramos el log de Hibernate en STS.</p>
-         <p>Hace dos consultas: una para el cliente y otra con un <code>JOIN</code> sobre la tabla intermedia. Ese <code>JOIN</code> no lo hemos escrito: sale de <code>@JoinTable</code>.</p>` }
+      q:{q:"¿Cuántas consultas crees que hará Hibernate para traer un cliente y sus direcciones?",
+         a:"Dos: una para el cliente y otra, con un JOIN sobre la tabla intermedia, para sus direcciones. Ninguna de las dos la has escrito tú."},
+      n:"Si seleccionamos el cliente con id cuatro, que es Hunter Frederick, y comprobamos el log de Hibernate en la consola, podemos ver que hace un select del cliente y después un join con la tabla intermedia para traer sus direcciones. Ese join lo ha generado a partir de la anotación @JoinTable.",
+      h:`<p>Seleccionamos el cliente con id 4, <b>Hunter Frederick</b>, y miramos el log de Hibernate en la consola.</p>
+         <p>Hace dos consultas: una para el cliente y otra con un <code>JOIN</code> sobre la tabla intermedia. Ese <code>JOIN</code> no lo hemos escrito: sale de <code>@JoinTable</code>.</p>` },
+
+    { t:"Probamos la relación N a N", view:"browser", run:true, tree:3, app:["app-clientes-dir","app-direcciones","app-nueva-dir","app-dir-creada"], run:true,
+      n:"Y lo probamos. La lista de clientes tiene ahora un enlace a Direcciones. Entramos en las direcciones de Hunter Frederick, creamos una nueva y comprobamos que aparece en su lista. Al guardar, Hibernate ha escrito dos cosas: la fila en direcciones y la fila que las relaciona en clientesdirecciones.",
+      h:`<p>Cuatro pantallas: la lista con el enlace a <b>Direcciones</b>, las direcciones de un cliente, el formulario de alta y el resultado.</p>
+         <p class="warn">Lo interesante está en el guardado. Tú solo añades una <code>Direccion</code> a la lista del cliente y salvas; Hibernate escribe <b>dos</b> filas: una en <code>direcciones</code> y otra en <code>clientesdirecciones</code>. Esa segunda tabla no aparece en ninguna parte de tu código Java.</p>` }
   ]},
 
   { id:"s14", title:"N a N mapeando la entidad del medio", steps:[
@@ -577,19 +612,19 @@ public List&lt;Cuenta&gt; findAllByCliente(@Param("idc") Long idCliente);</pre>
          </div>
          <p class="warn">Si la tabla intermedia tiene algún atributo propio, este mapeo <b>es obligatorio</b>.</p>` },
 
-    { t:"La entidad ClienteDireccion", img:["er-nn"], file:"ClienteDireccion@1", lines:[23,24,25,27,28,29], view:"split", db:"clientesdirecciones", tree:4,
-      n:"Creamos la entidad ClienteDireccion, que mapea la tabla clientesdirecciones. Tiene dos relaciones de muchos a uno: una con Cliente y otra con Direccion, cada una con su arroba JoinColumn.",
+    { t:"La entidad ClienteDireccion",  img:["er-nn"], file:"ClienteDireccion@1", lines:[23,24,25,27,28,29], view:"split", db:"clientesdirecciones", tree:4,
+      n:"Creamos la entidad ClienteDireccion, que mapea la tabla clientesdirecciones. Tiene dos relaciones de muchos a uno: una con Cliente y otra con Direccion, cada una con su @JoinColumn.",
       h:`<p>Dos <code>@ManyToOne</code>, uno hacia <code>Cliente</code> con <code>@JoinColumn(name="idcliente")</code> y otro hacia <code>Direccion</code> con <code>@JoinColumn(name="iddireccion")</code>.</p>` },
 
-    { t:"equals() y hashCode() por los ids", file:"ClienteDireccion@1", lines:[31,32,33,34,35,43,44,47,48,49], view:"code", tree:4,
-      n:"Aquí hay un detalle importante. Generamos el equals y el hashCode seleccionando cliente y dirección, pero modificamos lo que genera automáticamente S T S añadiéndoles el método getId, porque nos interesa comparar sus identificadores, no los objetos completos.",
-      h:`<p>STS genera el <code>equals()</code> comparando los objetos <code>cliente</code> y <code>direccion</code> completos. Hay que <b>modificarlo a mano</b> para que compare sus <code>getId()</code>.</p>
+    { t:"equals() y hashCode() por los ids", q:{q:"¿Por qué comparar los ids y no los objetos completos?", a:"Porque comparar los objetos completos obliga a cargarlos. Con relaciones LAZY eso dispara consultas de más, y si el otro objeto todavía es un proxy sin inicializar puedes acabar en una excepción. Con los ids basta: dos filas con el mismo id son la misma fila."}, file:"ClienteDireccion@1", lines:[31,32,33,34,35,43,44,47,48,49], view:"code", tree:4,
+      n:"Aquí hay un detalle importante. Generamos el equals y el hashCode seleccionando cliente y dirección, pero modificamos lo que genera automáticamente el IDE añadiéndoles el método getId, porque nos interesa comparar sus identificadores, no los objetos completos.",
+      h:`<p>El IDE genera el <code>equals()</code> comparando los objetos <code>cliente</code> y <code>direccion</code> completos. Hay que <b>modificarlo a mano</b> para que compare sus <code>getId()</code>.</p>
          <pre class="mini">return Objects.equals(cliente.getId(), other.cliente.getId())
     && Objects.equals(direccion.getId(), other.direccion.getId());</pre>
          <p class="warn">Si comparas los objetos completos, con Lombok y relaciones Lazy acabas provocando cargas innecesarias o bucles.</p>` },
 
-    { t:"Cliente con Set y LAZY obligatorio", img:["app-nueva-dir2", "app-direcciones2", "wb-cd-tras-alta2", "log-hibernate2"], file:"Cliente@4", lines:[69,70,71,72,73], view:"split", db:"clientesdirecciones", tree:4,
-      n:"En Cliente sustituimos la anotación arroba ManyToMany por una arroba OneToMany hacia ClienteDireccion. Muy importante: en este caso la relación tiene que ir en lazy de manera obligatoria, porque la relación N a N sobrecargaría la aplicación de forma innecesaria. También pasamos las colecciones de List a Set.",
+    { t:"Cliente con Set y LAZY obligatorio",  img:["wb-cd-tras-alta2", "log-hibernate2"], app:["app-nueva-dir2", "app-direcciones2"], run:true, file:"Cliente@4", lines:[69,70,71,72,73], view:"split", db:"clientesdirecciones", tree:4,
+      n:"En Cliente sustituimos la anotación @ManyToMany por una @OneToMany hacia ClienteDireccion. Muy importante: en este caso la relación tiene que ir en lazy de manera obligatoria, porque la relación N a N sobrecargaría la aplicación de forma innecesaria. También pasamos las colecciones de List a Set, y en el paso siguiente veremos por qué.",
       h:`<p>Cambios en <code>Cliente</code>:</p>
          <ul>
            <li>Se comentan los dos bloques <code>@ManyToMany</code>.</li>
@@ -597,7 +632,34 @@ public List&lt;Cuenta&gt; findAllByCliente(@Param("idc") Long idCliente);</pre>
            <li>Las colecciones pasan de <code>List</code> a <code>Set</code> (y de <code>ArrayList</code> a <code>HashSet</code> en el constructor).</li>
          </ul>
          <p class="warn"><b>IMPORTANTE:</b> esta relación debe ir en <code>FetchType.LAZY</code> de manera <b>obligatoria</b>. Con EAGER, cargar un cliente arrastraría todas sus direcciones y los clientes de cada dirección.</p>
-         <p class="note">El <code>Set</code> evita duplicados — y por eso es tan importante el <code>equals()</code>/<code>hashCode()</code> del paso anterior.</p>` }
+         <p class="note">El <code>Set</code> evita duplicados — y por eso es tan importante el <code>equals()</code>/<code>hashCode()</code> del paso anterior.</p>` },
+
+    { t:"¿Por qué pasamos de List a Set?", view:"teoria", tree:4,
+      q:{q:"¿Qué tiene de malo que un cliente aparezca dos veces en la lista de resultados?",
+         a:"Que no es un dato real: es un efecto de cómo el JOIN multiplica las filas. La aplicación mostraría información falsa y, al guardar, podrías duplicar registros en la base de datos."},
+      n:"Este cambio de List a Set no es un capricho de estilo. Tiene tres motivos bien concretos.",
+      h:`<p>Al mapear la entidad del medio hemos cambiado <code>List</code> por <code>Set</code> y <code>ArrayList</code> por <code>HashSet</code>. No es cuestión de gusto; hay tres razones.</p>
+
+         <h4>1 · Los duplicados del JOIN</h4>
+         <p>Cuando Hibernate trae un cliente junto con una colección mediante un <code>JOIN</code>, la base de datos devuelve <b>una fila por cada elemento de la colección</b>. Si además hay dos colecciones, las filas se multiplican entre sí.</p>
+         <pre class="mini">clientes JOIN cuentas       -> 1 cliente x 3 cuentas  = 3 filas
+         JOIN direcciones   -> 3 filas x 2 direcciones = 6 filas</pre>
+         <p>Con <code>List</code>, ese cliente aparecería repetido. Con <code>Set</code> no: el conjunto descarta los repetidos y te queda un único cliente.</p>
+
+         <h4>2 · El significado de la relación</h4>
+         <p>Un cliente no tiene «la segunda dirección» ni «la cuarta cuenta»: tiene <b>un conjunto</b> de direcciones, sin orden ni posiciones. <code>Set</code> dice exactamente eso en el código; <code>List</code> promete un orden que la base de datos no garantiza.</p>
+         <p class="note">Si alguna vez <b>sí</b> necesitas conservar el orden, existe <code>@OrderColumn</code>, que añade una columna de posición a la tabla. Pero entonces el orden pasa a ser un dato más que hay que mantener.</p>
+
+         <h4>3 · El coste de MultipleBagFetchException</h4>
+         <p>Hibernate llama <i>bag</i> a una <code>List</code> sin columna de orden. Si intentas cargar <b>dos</b> colecciones de tipo <i>bag</i> a la vez, lanza <code>MultipleBagFetchException</code> y la aplicación ni siquiera arranca. Con <code>Set</code> ese problema desaparece.</p>
+
+         <p class="warn">La contrapartida: un <code>HashSet</code> coloca cada elemento según su <code>hashCode()</code>. Si ese método está mal escrito, dos objetos iguales acaban en posiciones distintas y la colección se comporta de forma imprevisible. Por eso el <code>equals()</code> y el <code>hashCode()</code> del paso anterior dejan de ser un detalle: son el requisito para que el <code>Set</code> funcione.</p>` },
+
+    { t:"Probamos el mapeo de la entidad del medio", view:"browser", run:true, tree:4, app:["app-nueva-dir2","app-direcciones2"], run:true,
+      n:"Volvemos a probar. El comportamiento que ve el usuario es exactamente el mismo que antes: añadimos una dirección a un cliente y aparece en su lista. Lo que ha cambiado está por debajo: ahora la tabla del medio es una entidad nuestra, y eso es lo que nos permitirá guardar en ella la fecha de alta.",
+      h:`<p>Desde fuera, nada ha cambiado: se añade una dirección y aparece en la lista del cliente.</p>
+         <p>Por dentro sí. Antes, <code>clientesdirecciones</code> era una tabla invisible que gestionaba Hibernate; ahora es la entidad <code>ClienteDireccion</code>, con su propio repositorio y su propio DTO.</p>
+         <p class="note">Ese es el precio y la ventaja del mapeo A: más código, pero la tabla del medio pasa a ser tuya. En el último capítulo le añadiremos una columna de fecha, algo que con <code>@ManyToMany</code> sería imposible.</p>` }
   ]}
 ]},
 
@@ -612,7 +674,7 @@ public List&lt;Cuenta&gt; findAllByCliente(@Param("idc") Long idCliente);</pre>
          <p>Está muy inspirado en SQL y sus consultas se le parecen en la sintaxis, pero <b>opera con entidades JPA</b>, no con tablas.</p>
          <p>Además de recuperar objetos (<code>SELECT</code>), soporta consultas de actualización (<code>UPDATE</code>) y borrado (<code>DELETE</code>), y permite filtrar por multitud de criterios.</p>` },
 
-    { t:"De SQL nativo a JPQL", file:"CuentaRepository@3", lines:[18,19,20,21,23,24,25,26,28,29], view:"split", db:"cuentas", tree:4,
+    { t:"De SQL nativo a JPQL", q:{q:"¿Por qué escribir Cuenta con mayúscula y no cuentas?", a:"Porque JPQL no consulta tablas, consulta entidades. Cuenta es la clase Java; cuentas es la tabla. Si renombras la tabla y actualizas la @Table, la consulta JPQL sigue funcionando sin tocarla."}, file:"CuentaRepository@3", lines:[18,19,20,21,23,24,25,26,28,29], view:"split", db:"cuentas", tree:4,
       n:"Recuerda cómo definimos findAllByCliente con una consulta nativa. Pasándola a J P Q L quedaría así: select c from Cuenta c where c punto cliente punto id igual a dos puntos i d c. Fíjate en que ya no hay nativeQuery.",
       h:`<table class="tbl">
            <tr><th>SQL nativo</th><th>JPQL</th></tr>
@@ -631,7 +693,7 @@ public List&lt;Cuenta&gt; findAllByCliente(@Param("idc") Long idCliente);</pre>
 { id:"c5", title:"Extendiendo los repositorios", sections:[
   { id:"s16", title:"Métodos personalizados", steps:[
     { t:"Cuándo hace falta", view:"teoria", tree:4,
-      n:"Los repositorios vienen con un conjunto de métodos predefinidos y permiten añadir métodos personalizados. Pero si queremos un método más complejo, que no es de los predeterminados y que con una anotación arroba Query no se puede resolver, tenemos que implementarlo y programarlo nosotros.",
+      n:"Los repositorios vienen con un conjunto de métodos predefinidos y permiten añadir métodos personalizados. Pero si queremos un método más complejo, que no es de los predeterminados y que con una anotación @Query no se puede resolver, tenemos que implementarlo y programarlo nosotros.",
       h:`<p>Spring Data facilita mucho el trabajo con entidades, pero a veces necesitas un método que:</p>
          <ul>
            <li>No está entre los predefinidos de <code>JpaRepository</code>, <b>y</b></li>
@@ -649,8 +711,8 @@ public List&lt;Cuenta&gt; findAllByCliente(@Param("idc") Long idCliente);</pre>
                                           CustomCuentaRepository{</pre>
          <p>Ya podemos llamar al método nuevo. ¿Pero quién pone su código?</p>` },
 
-    { t:"3 · La implementación con EntityManager", file:"CustomCuentaRepositoryImpl", lines:[19,20,25,26,27,28,29,30], view:"split", db:"cuentas", tree:4,
-      n:"Creamos una clase que implementa la interfaz. Dentro tenemos un EntityManager, que es el gestor de las entidades mapeadas en la aplicación. Se inyecta mediante la anotación arroba PersistenceContext, que inyecta una unidad de persistencia.",
+    { t:"3 · La implementación con EntityManager", q:{q:"¿Por qué buscamos el cliente antes de persistir la cuenta?", a:"Porque el cliente que llega del DTO es un objeto nuevo, desconectado del contexto de persistencia. Si se lo asignas tal cual a la cuenta, Hibernate intenta insertar un cliente que ya existe. Al recuperarlo con findById obtienes la instancia gestionada."}, file:"CustomCuentaRepositoryImpl", lines:[19,20,25,26,27,28,29,30], view:"split", db:"cuentas", tree:4,
+      n:"Creamos una clase que implementa la interfaz. Dentro tenemos un EntityManager, que es el gestor de las entidades mapeadas en la aplicación. Se inyecta mediante la anotación @PersistenceContext, que inyecta una unidad de persistencia.",
       h:`<p>El <b>EntityManager</b> es el gestor de las entidades mapeadas. Se inyecta con <code>@PersistenceContext</code>, que inyecta una unidad de persistencia con la que trabaja JPA.</p>
          <h4>Operaciones más comunes</h4>
          <table class="tbl">
@@ -676,7 +738,7 @@ public List&lt;Cuenta&gt; findAllByCliente(@Param("idc") Long idCliente);</pre>
    ========================================================= */
 { id:"c6", title:"Mapeando relaciones (2 de 2)", sections:[
   { id:"s17", title:"N a N con atributo y fechas", steps:[
-    { t:"Modificamos la base de datos", img:["er-fechas", "wb-alter-fechaalta", "wb-fechaalta-vacia", "wb-fechaalta-llena"], file:"sqlFechas", lines:[1,2,5,7,8], view:"split", db:"clientesdireccionesFecha", col:"fechaalta", tree:4,
+    { t:"Modificamos la base de datos",  img:["er-fechas", "wb-alter-fechaalta", "wb-fechaalta-vacia", "wb-fechaalta-llena"], file:"sqlFechas", lines:[1,2,5,7,8], view:"split", db:"clientesdireccionesFecha", col:"fechaalta", tree:4,
       n:"Añadimos un campo de fecha a la relación N a N y, de paso, una fecha de nacimiento al cliente. Al añadir la columna fechaalta a clientesdirecciones, se crea vacía: lanzamos un update con now para darle un valor por defecto a todos los registros.",
       h:`<p>Dos cambios en el esquema:</p>
          <ol>
@@ -686,8 +748,8 @@ public List&lt;Cuenta&gt; findAllByCliente(@Param("idc") Long idCliente);</pre>
          <p class="warn">La columna se crea <b>vacía</b>. Lanzamos <code>UPDATE clientesdirecciones SET fechaalta=now();</code> para que todos los registros tengan una fecha de alta por defecto.</p>
          <p class="note">Más tarde, al dar de alta un registro, asignaremos el valor a mano.</p>` },
 
-    { t:"@Temporal en Cliente", img:["wb-fechanacimiento", "app-lista-fecha", "app-actualizar-fecha"], file:"Cliente@5", lines:[22,23,24,25], view:"split", db:"clientesFecha", col:"fechanacimiento", tree:4,
-      n:"En la entidad Cliente añadimos el atributo fecha nacimiento, de tipo Date, con la anotación arroba Temporal y el tipo DATE. Muy importante: la clase que hay que importar para la fecha es java punto util punto Date.",
+    { t:"@Temporal en Cliente", q:{q:"¿Por qué java.util.Date y no java.sql.Date?", a:"Porque java.sql.Date solo guarda la fecha y pertenece a la capa JDBC. @Temporal está pensada para java.util.Date y es la anotación la que decide si se guarda fecha, hora o ambas."},  img:["wb-fechanacimiento"], app:["app-lista-fecha", "app-actualizar-fecha"], run:true, file:"Cliente@5", lines:[22,23,24,25], view:"split", db:"clientesFecha", col:"fechanacimiento", tree:4,
+      n:"En la entidad Cliente añadimos el atributo fecha nacimiento, de tipo Date, con la anotación @Temporal y el tipo DATE. Muy importante: la clase que hay que importar para la fecha es java punto util punto Date.",
       h:`<p class="warn"><b>Importante:</b> la clase a importar es <code>java.util.Date</code>, no <code>java.sql.Date</code>.</p>
          <p>Con <code>@Temporal</code> se mapean las fechas de forma simple, indicando si el atributo guarda hora, fecha, o ambas:</p>
          <table class="tbl">
@@ -698,13 +760,13 @@ public List&lt;Cuenta&gt; findAllByCliente(@Param("idc") Long idCliente);</pre>
          </table>
          <p>Para <code>fechaNacimiento</code> usamos <b>DATE</b>: no nos interesa la hora de nacimiento.</p>` },
 
-    { t:"@Temporal en ClienteDireccion", img:["app-dir-fecha"], file:"ClienteDireccion@2", lines:[21,22,23], view:"split", db:"clientesdireccionesFecha", col:"fechaalta", tree:4,
+    { t:"@Temporal en ClienteDireccion",  app:["app-dir-fecha"], run:true, file:"ClienteDireccion@2", lines:[21,22,23], view:"split", db:"clientesdireccionesFecha", col:"fechaalta", tree:4,
       n:"Y en ClienteDireccion hacemos lo mismo con el atributo fecha alta, pero en este caso con TIMESTAMP, porque almacenamos fecha y hora. La clase Direccion queda exactamente igual.",
       h:`<p>Aquí sí queremos la hora, así que usamos <code>TemporalType.TIMESTAMP</code>, que se corresponde con el <code>DATETIME</code> de MySQL.</p>
          <p>La clase <code>Direccion.java</code> queda <b>exactamente igual</b>: el atributo nuevo pertenece a la relación, no a la dirección.</p>
          <p class="note">Queda crear <code>ClienteDireccionDTO.java</code> y adaptar los servicios y las vistas para mostrar y asignar la fecha de alta.</p>` },
 
-    { t:"Fin de la unidad", img:["er-completo", "er-fechas"], view:"teoria", tree:4,
+    { t:"Fin de la unidad",  img:["er-completo", "er-fechas"], view:"teoria", tree:4,
       n:"Y con esto terminamos la unidad siete. Has visto el desfase objeto relacional, el mapeo de entidades con J P A, los tres tipos de relaciones, el lenguaje J P Q L, la extensión de repositorios y el trabajo con fechas. Enhorabuena.",
       h:`<h4>Lo que has recorrido</h4>
          <ul>
